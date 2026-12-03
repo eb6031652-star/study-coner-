@@ -1,0 +1,2902 @@
+```html
+<!DOCTYPE html>
+<html lang="en-ZA" data-theme="strawberry-matcha">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Corner — Mobile Routine & Progress Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        // Configure Tailwind custom font families and dynamic CSS variable color tokens
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Fraunces"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    },
+                    colors: {
+                        cocoa: 'var(--text-main)',
+                        cocoaLight: 'var(--text-muted)',
+                        accentPrimary: 'var(--accent)',
+                        accentDeep: 'var(--accent-deep)',
+                        accentSoft: 'var(--accent-soft)'
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* =====================================================================
+           MOODBOARD THEME DESIGN TOKENS (SOFT MOBILE ROUTINE & PROGRESS UI)
+           ===================================================================== */
+        :root {
+            --frame-bg: #f6e6ec;
+            --bg-gradient: linear-gradient(180deg, #fff9fb 0%, #fff2f6 52%, #f4faef 100%);
+            --bg-pattern: radial-gradient(rgba(181, 45, 92, 0.065) 1px, transparent 1px);
+            --bg-pattern-size: 24px 24px;
+            --surface-card: #ffffff;
+            --surface-subtle: #fff5f8;
+            --surface-elevated: #fff9fb;
+            --surface-spotlight: linear-gradient(135deg, #ffd1e3 0%, #ffe9f2 62%, #e9f6e2 100%);
+            --step-badge-1: #ffdbe8;
+            --step-badge-2: #fff1cc;
+            --step-badge-3: #e8e0ff;
+            --step-badge-4: #dff4e8;
+            --text-main: #2a171f;
+            --text-muted: #6c4a58;
+            --accent: #e55b89;
+            --accent-deep: #b82558;
+            --accent-soft: #ffe1ec;
+            --accent-secondary: #5f944e;
+            --accent-secondary-soft: #e4f3de;
+            --border-soft: rgba(184, 37, 88, 0.12);
+            --shadow-card: 0 14px 32px -16px rgba(184, 37, 88, 0.16);
+            --shadow-frame: 0 28px 70px -24px rgba(120, 28, 62, 0.24);
+            --btn-grad: linear-gradient(135deg, #f06a97 0%, #cc3367 100%);
+            --btn-text: #ffffff;
+        }
+
+        html[data-theme="coquette-gloss"] {
+            --frame-bg: #f8dfe9;
+            --bg-gradient: linear-gradient(180deg, #fff9fc 0%, #ffeef5 55%, #ffe4f0 100%);
+            --bg-pattern: radial-gradient(rgba(196, 33, 102, 0.07) 1px, transparent 1px);
+            --bg-pattern-size: 22px 22px;
+            --surface-card: #ffffff;
+            --surface-subtle: #fff2f8;
+            --surface-elevated: #fff8fb;
+            --surface-spotlight: linear-gradient(135deg, #ffcbe2 0%, #ffe8f2 65%, #ffd9ea 100%);
+            --step-badge-1: #ffd4e8;
+            --step-badge-2: #ffe5f1;
+            --step-badge-3: #f3d8ff;
+            --step-badge-4: #ffe0ec;
+            --text-main: #301422;
+            --text-muted: #754159;
+            --accent: #e84b8a;
+            --accent-deep: #ad1855;
+            --accent-soft: #ffd6e8;
+            --accent-secondary: #cf6994;
+            --accent-secondary-soft: #fce2ed;
+            --border-soft: rgba(173, 24, 85, 0.13);
+            --shadow-card: 0 14px 32px -16px rgba(173, 24, 85, 0.18);
+            --shadow-frame: 0 28px 70px -24px rgba(135, 18, 67, 0.25);
+            --btn-grad: linear-gradient(135deg, #f35d99 0%, #c41e62 100%);
+            --btn-text: #ffffff;
+        }
+
+        html[data-theme="sunlit-peach"] {
+            --frame-bg: #f9e6d5;
+            --bg-gradient: linear-gradient(180deg, #fffcf8 0%, #fff4e8 55%, #ffe8d2 100%);
+            --bg-pattern: radial-gradient(rgba(184, 77, 25, 0.065) 1px, transparent 1px);
+            --bg-pattern-size: 26px 26px;
+            --surface-card: #ffffff;
+            --surface-subtle: #fff5ea;
+            --surface-elevated: #fffaf4;
+            --surface-spotlight: linear-gradient(135deg, #ffd6b3 0%, #ffebd6 62%, #ffe0c4 100%);
+            --step-badge-1: #ffe0c4;
+            --step-badge-2: #fff0c2;
+            --step-badge-3: #ffe5d4;
+            --step-badge-4: #e7f3de;
+            --text-main: #301b10;
+            --text-muted: #734f3a;
+            --accent: #e06c2e;
+            --accent-deep: #a44210;
+            --accent-soft: #ffe1ca;
+            --accent-secondary: #6c9650;
+            --accent-secondary-soft: #e8f3e0;
+            --border-soft: rgba(164, 66, 16, 0.13);
+            --shadow-card: 0 14px 32px -16px rgba(164, 66, 16, 0.16);
+            --shadow-frame: 0 28px 70px -24px rgba(130, 52, 12, 0.22);
+            --btn-grad: linear-gradient(135deg, #ee7c3e 0%, #bd4f15 100%);
+            --btn-text: #ffffff;
+        }
+
+        html[data-theme="lavender-clouds"] {
+            --frame-bg: #e7e1fa;
+            --bg-gradient: linear-gradient(180deg, #fbfaff 0%, #f3efff 55%, #e7e1ff 100%);
+            --bg-pattern: radial-gradient(rgba(92, 60, 173, 0.065) 1px, transparent 1px);
+            --bg-pattern-size: 24px 24px;
+            --surface-card: #ffffff;
+            --surface-subtle: #f5f1ff;
+            --surface-elevated: #faf8ff;
+            --surface-spotlight: linear-gradient(135deg, #d8cdff 0%, #efeaff 62%, #e3ecff 100%);
+            --step-badge-1: #e4dcff;
+            --step-badge-2: #e2ecff;
+            --step-badge-3: #f1e2ff;
+            --step-badge-4: #e0f2fe;
+            --text-main: #1f1735;
+            --text-muted: #58497d;
+            --accent: #7a59d1;
+            --accent-deep: #4e30a1;
+            --accent-soft: #e5deff;
+            --accent-secondary: #6189d4;
+            --accent-secondary-soft: #e1ecfc;
+            --border-soft: rgba(78, 48, 161, 0.13);
+            --shadow-card: 0 14px 32px -16px rgba(78, 48, 161, 0.16);
+            --shadow-frame: 0 28px 70px -24px rgba(62, 36, 132, 0.22);
+            --btn-grad: linear-gradient(135deg, #8c6ce3 0%, #5b3ab5 100%);
+            --btn-text: #ffffff;
+        }
+
+        html[data-theme="swan-lake-noir"] {
+            --frame-bg: #0c0d11;
+            --bg-gradient: linear-gradient(180deg, #161820 0%, #1c1f29 55%, #14161d 100%);
+            --bg-pattern: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+            --bg-pattern-size: 24px 24px;
+            --surface-card: #222531;
+            --surface-subtle: #2b2f3e;
+            --surface-elevated: #262a37;
+            --surface-spotlight: linear-gradient(135deg, #323749 0%, #242836 65%, #2c3142 100%);
+            --step-badge-1: #353b4f;
+            --step-badge-2: #3c3a4c;
+            --step-badge-3: #323a4d;
+            --step-badge-4: #2f3d44;
+            --text-main: #f7f7fa;
+            --text-muted: #b7bccb;
+            --accent: #f3f4f6;
+            --accent-deep: #ffffff;
+            --accent-soft: rgba(255, 255, 255, 0.14);
+            --accent-secondary: #cbd5e1;
+            --accent-secondary-soft: rgba(203, 213, 225, 0.14);
+            --border-soft: rgba(255, 255, 255, 0.13);
+            --shadow-card: 0 16px 36px -16px rgba(0, 0, 0, 0.65);
+            --shadow-frame: 0 28px 70px -24px rgba(0, 0, 0, 0.85);
+            --btn-grad: linear-gradient(135deg, #ffffff 0%, #d8dce3 100%);
+            --btn-text: #15171e;
+        }
+
+        body {
+            background-color: var(--frame-bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Vertical mobile-first app shell centered cleanly on desktop/tablet */
+        .mobile-app-shell {
+            width: 100%;
+            max-width: 448px;
+            min-height: 100vh;
+            margin: 0 auto;
+            background: var(--bg-gradient);
+            background-image: var(--bg-pattern), var(--bg-gradient);
+            background-size: var(--bg-pattern-size), cover;
+            box-shadow: var(--shadow-frame);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (min-width: 640px) {
+            body {
+                padding: 20px 16px;
+            }
+            .mobile-app-shell {
+                min-height: calc(100vh - 40px);
+                border-radius: 40px;
+                border: 1px solid var(--border-soft);
+                overflow: clip;
+            }
+        }
+
+        .sc-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-soft);
+            box-shadow: var(--shadow-card);
+        }
+
+        .sc-spotlight {
+            background: var(--surface-spotlight);
+            border: 1px solid var(--border-soft);
+            box-shadow: var(--shadow-card);
+        }
+
+        .sc-subtle {
+            background: var(--surface-subtle);
+            border: 1px solid var(--border-soft);
+        }
+
+        .sc-btn {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.28);
+            transition: transform 0.14s ease, filter 0.14s ease;
+        }
+
+        .sc-btn:hover {
+            filter: brightness(1.04);
+            transform: translateY(-1px);
+        }
+
+        .sc-btn:active {
+            transform: translateY(0);
+        }
+
+        .tab-pill-active {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.3);
+        }
+
+        .custom-scroll::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(184, 37, 88, 0.25);
+            border-radius: 9999px;
+        }
+
+        html[data-theme="swan-lake-noir"] .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.24);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-accentSoft selection:text-accentDeep">
+    <!-- Live Toast / Notification Container -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] flex flex-col gap-2.5 w-[calc(100%-2rem)] max-w-[416px] pointer-events-none"></div>
+
+    <!-- Slide-Out Menu Drawer -->
+    <div id="mobile-drawer" class="fixed inset-0 z-[80] hidden" role="dialog" aria-modal="true" aria-label="Study Corner Menu">
+        <div onclick="closeMobileDrawer()" class="fixed inset-0 bg-black/45 backdrop-blur-xs"></div>
+        <aside class="fixed top-0 left-0 bottom-0 w-80 max-w-[86vw] sc-card rounded-r-[32px] p-6 overflow-y-auto custom-scroll z-10 space-y-6">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <!-- Custom Speckled Pink Orchid SVG Logo Mark -->
+                    <svg class="w-11 h-11 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Study Corner Orchid Logo">
+                        <path d="M92 20L94.6 27L101.5 29.6L94.6 32.2L92 39.2L89.4 32.2L82.5 29.6L89.4 27L92 20Z" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" fill="#F9A8C9"/>
+                        <path d="M21 90C24.5 85.5 29.5 85.5 30.5 89.5C31.5 93.5 26.5 96.5 23.5 94.5C19.5 91.5 21.5 82 29.5 81" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M89 93C92.5 88.5 97.5 88.5 98.5 92.5C99.5 96.5 94.5 99.5 91.5 97.5C87.5 94.5 89.5 85 97.5 84" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M60 15C50 15 44 26 45 40C33 34 21 38 19 48C17 57 26 65 37 67C28 75 26 87 34 93C41 98 51 91 56 79C59 95 66 106 74 104C82 102 83 89 77 75C89 80 100 75 101 65C102 55 91 48 79 49C87 38 86 25 78 20C72 16 65 15 60 15Z" stroke="#FFFFFF" stroke-width="3.4" stroke-linejoin="round" fill="#F49AC2"/>
+                        <path d="M60 18C52 18 47 28 48 43C36 37 25 41 23 49C21 57 30 63 41 65C32 73 30 84 37 89C43 93 52 86 58 74C61 90 67 100 73 98C79 96 80 84 74 71C85 76 95 71 96 63C97 54 87 48 75 50C82 39 81 28 74 23C69 19 64 18 60 18Z" fill="#F8BBD6"/>
+                        <path d="M60 22C55 32 56 46 60 56C64 46 65 32 60 22Z" fill="#FCE4EC"/>
+                        <circle cx="58" cy="36" r="1.5" fill="#9E2F56"/>
+                        <circle cx="62" cy="40" r="1.4" fill="#9E2F56"/>
+                        <circle cx="57" cy="45" r="1.6" fill="#9E2F56"/>
+                        <circle cx="63" cy="48" r="1.3" fill="#9E2F56"/>
+                        <circle cx="44" cy="54" r="1.4" fill="#9E2F56"/>
+                        <circle cx="48" cy="58" r="1.5" fill="#9E2F56"/>
+                        <circle cx="73" cy="56" r="1.4" fill="#9E2F56"/>
+                        <circle cx="77" cy="60" r="1.5" fill="#9E2F56"/>
+                        <path d="M60 57C58 67 55 78 52 88" stroke="#89B86A" stroke-width="2.6" stroke-linecap="round"/>
+                        <circle cx="60" cy="57" r="4" fill="#FFF3B0" stroke="#9E2F56" stroke-width="1.3"/>
+                    </svg>
+                    <div>
+                        <p class="font-display font-bold text-lg text-cocoa leading-tight">Study Corner</p>
+                        <p class="text-[11px] font-semibold text-cocoaLight">Menu • 7 Subjects</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeMobileDrawer()" class="w-9 h-9 rounded-full sc-subtle flex items-center justify-center text-sm font-bold text-cocoa" aria-label="Close Menu">✕</button>
+            </div>
+
+            <div class="space-y-1.5">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-cocoaLight">Pages Menu</p>
+                <div id="drawer-page-list" class="space-y-1.5"></div>
+            </div>
+
+            <div class="pt-4 border-t border-[var(--border-soft)] space-y-2">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-cocoaLight">Moodboard Themes</p>
+                <div id="drawer-theme-buttons" class="grid grid-cols-1 gap-1.5"></div>
+            </div>
+
+            <div class="pt-4 border-t border-[var(--border-soft)] grid grid-cols-2 gap-2 text-xs font-bold">
+                <button type="button" onclick="closeMobileDrawer(); openQuizModal();" class="py-2.5 px-3 rounded-2xl sc-subtle text-cocoa">🐾 Animal Quiz</button>
+                <button type="button" onclick="closeMobileDrawer(); exportBackupJson();" class="py-2.5 px-3 rounded-2xl sc-subtle text-cocoa">⬇️ Backup</button>
+                <button type="button" onclick="closeMobileDrawer(); triggerRestoreInput();" class="py-2.5 px-3 rounded-2xl sc-subtle text-cocoa">⬆️ Restore</button>
+                <button type="button" onclick="closeMobileDrawer(); resetAppData();" class="py-2.5 px-3 rounded-2xl sc-subtle text-accentDeep">↺ Reset</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Quick-Add (+) Sheet Modal -->
+    <div id="quick-add-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Quick Add Study Entry">
+        <div onclick="closeQuickAddModal()" class="fixed inset-0 bg-black/45 backdrop-blur-xs"></div>
+        <div class="relative z-10 w-full max-w-[400px] rounded-[32px] sc-card p-6 space-y-4 my-auto">
+            <div class="flex items-center justify-between gap-3">
+                <div>
+                    <span class="px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-accentSoft text-accentDeep">QUICK ADD</span>
+                    <h2 class="font-display text-xl font-bold text-cocoa mt-1">Add to Study Corner</h2>
+                </div>
+                <button type="button" onclick="closeQuickAddModal()" class="w-9 h-9 rounded-full sc-subtle text-sm font-bold text-cocoa" aria-label="Close Quick Add">✕</button>
+            </div>
+            <div class="grid grid-cols-1 gap-2 text-xs font-extrabold">
+                <button type="button" onclick="closeQuickAddModal(); switchView('todos');" class="p-3.5 rounded-2xl sc-subtle text-left text-cocoa hover:bg-accentSoft/45">✅ Add Subject To-Do Task</button>
+                <button type="button" onclick="closeQuickAddModal(); switchView('papers');" class="p-3.5 rounded-2xl sc-subtle text-left text-cocoa hover:bg-accentSoft/45">📊 Log Topic Test or Exam Mark</button>
+                <button type="button" onclick="closeQuickAddModal(); switchView('subjects');" class="p-3.5 rounded-2xl sc-subtle text-left text-cocoa hover:bg-accentSoft/45">📁 Add Source Link or Topic Note</button>
+                <button type="button" onclick="closeQuickAddModal(); switchView('tests');" class="p-3.5 rounded-2xl sc-subtle text-left text-cocoa hover:bg-accentSoft/45">📝 Add "Remember for Tests" Card</button>
+                <button type="button" onclick="closeQuickAddModal(); switchView('timer');" class="p-3.5 rounded-2xl sc-subtle text-left text-cocoa hover:bg-accentSoft/45">✍️ Focus Timer & Writing Noise</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5-Question Animal Study & Setup Quiz Modal -->
+    <div id="quiz-modal" class="fixed inset-0 z-[86] hidden items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Study Animal and Setup Quiz">
+        <div onclick="closeQuizModal()" class="fixed inset-0 bg-black/50 backdrop-blur-xs"></div>
+        <div class="relative z-10 w-full max-w-[420px] rounded-[32px] sc-card p-6 space-y-5 my-auto max-h-[90vh] overflow-y-auto custom-scroll">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <span class="px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-accentSoft text-accentDeep">5-QUESTION QUIZ</span>
+                    <h2 class="font-display text-2xl font-bold text-cocoa mt-1">Study Animal & Setup</h2>
+                    <p class="text-xs text-cocoaLight mt-0.5">Bunny, Bear, Koala, Deer, or Fox + 5 study tracking answers.</p>
+                </div>
+                <button type="button" onclick="closeQuizModal()" class="w-9 h-9 rounded-full sc-subtle text-sm font-bold text-cocoa shrink-0" aria-label="Close Quiz">✕</button>
+            </div>
+
+            <form id="quiz-form" onsubmit="saveQuizAnswers(event)" class="space-y-4">
+                <div class="p-3.5 rounded-2xl sc-subtle space-y-1.5">
+                    <label for="q1-name-grade" class="block text-xs font-extrabold text-cocoa">1. Name & Grade</label>
+                    <input id="q1-name-grade" type="text" required placeholder="e.g. Amogelang • Grade 11" class="w-full px-3.5 py-2 rounded-xl sc-card text-xs font-semibold text-cocoa">
+                </div>
+
+                <div class="p-3.5 rounded-2xl sc-subtle space-y-1.5">
+                    <label for="q2-target-avg" class="block text-xs font-extrabold text-cocoa">2. Target Average (%)</label>
+                    <input id="q2-target-avg" type="number" min="30" max="100" step="1" required placeholder="78" class="w-full px-3.5 py-2 rounded-xl sc-card text-xs font-semibold text-cocoa">
+                </div>
+
+                <div class="p-3.5 rounded-2xl sc-subtle space-y-1.5">
+                    <label for="q3-weekly-hours" class="block text-xs font-extrabold text-cocoa">3. Weekly Study Target (Hours)</label>
+                    <input id="q3-weekly-hours" type="number" min="1" max="80" step="1" required placeholder="12" class="w-full px-3.5 py-2 rounded-xl sc-card text-xs font-semibold text-cocoa">
+                </div>
+
+                <div class="p-3.5 rounded-2xl sc-subtle space-y-1.5">
+                    <label for="q4-rhythm" class="block text-xs font-extrabold text-cocoa">4. Study Animal & Rhythm</label>
+                    <select id="q4-rhythm" class="w-full px-3.5 py-2 rounded-xl sc-card text-xs font-bold text-cocoa">
+                        <option value="bunny">🐰 Bunny — Quick, lively bursts</option>
+                        <option value="bear">🧸 Bear — Deep, steady focus blocks</option>
+                        <option value="koala">🐨 Koala — Calm, restorative pacing</option>
+                        <option value="deer">🦌 Deer — Mindful, organized clarity</option>
+                        <option value="fox">🦊 Fox — Clever topic problem-solving</option>
+                    </select>
+                </div>
+
+                <div class="p-3.5 rounded-2xl sc-subtle space-y-1.5">
+                    <label for="q5-hurdle" class="block text-xs font-extrabold text-cocoa">5. Main Study Hurdle</label>
+                    <input id="q5-hurdle" type="text" required placeholder="e.g. Organizing topic links & past paper timing" class="w-full px-3.5 py-2 rounded-xl sc-card text-xs font-semibold text-cocoa">
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeQuizModal()" class="px-4 py-2.5 rounded-full sc-subtle text-xs font-bold text-cocoa">Later</button>
+                    <button type="submit" class="sc-btn px-5 py-2.5 rounded-full text-xs font-extrabold">Save Setup</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         SOFT MOBILE-FIRST VERTICAL APP SHELL (MATCHING REFERENCE SCREENS)
+         ===================================================================== -->
+    <div class="mobile-app-shell px-5 pt-6 pb-28 space-y-6">
+        <!-- Top Mobile Bar: Menu Trigger, Speckled Pink Orchid Logo + Greeting, Bell & Theme Switcher -->
+        <header class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <button type="button" onclick="openMobileDrawer()" aria-label="Open Menu" class="w-10 h-10 rounded-2xl sc-card flex items-center justify-center text-base font-extrabold text-cocoa shrink-0">☰</button>
+                    <!-- Custom Speckled Pink Orchid SVG Logo Mark -->
+                    <svg class="w-10 h-10 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Study Corner Orchid Emblem">
+                        <path d="M92 20L94.6 27L101.5 29.6L94.6 32.2L92 39.2L89.4 32.2L82.5 29.6L89.4 27L92 20Z" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" fill="#F9A8C9"/>
+                        <path d="M21 90C24.5 85.5 29.5 85.5 30.5 89.5C31.5 93.5 26.5 96.5 23.5 94.5C19.5 91.5 21.5 82 29.5 81" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M89 93C92.5 88.5 97.5 88.5 98.5 92.5C99.5 96.5 94.5 99.5 91.5 97.5C87.5 94.5 89.5 85 97.5 84" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M60 15C50 15 44 26 45 40C33 34 21 38 19 48C17 57 26 65 37 67C28 75 26 87 34 93C41 98 51 91 56 79C59 95 66 106 74 104C82 102 83 89 77 75C89 80 100 75 101 65C102 55 91 48 79 49C87 38 86 25 78 20C72 16 65 15 60 15Z" stroke="#FFFFFF" stroke-width="3.4" stroke-linejoin="round" fill="#F49AC2"/>
+                        <path d="M60 18C52 18 47 28 48 43C36 37 25 41 23 49C21 57 30 63 41 65C32 73 30 84 37 89C43 93 52 86 58 74C61 90 67 100 73 98C79 96 80 84 74 71C85 76 95 71 96 63C97 54 87 48 75 50C82 39 81 28 74 23C69 19 64 18 60 18Z" fill="#F8BBD6"/>
+                        <path d="M60 22C55 32 56 46 60 56C64 46 65 32 60 22Z" fill="#FCE4EC"/>
+                        <circle cx="58" cy="36" r="1.5" fill="#9E2F56"/>
+                        <circle cx="62" cy="40" r="1.4" fill="#9E2F56"/>
+                        <circle cx="57" cy="45" r="1.6" fill="#9E2F56"/>
+                        <circle cx="63" cy="48" r="1.3" fill="#9E2F56"/>
+                        <circle cx="44" cy="54" r="1.4" fill="#9E2F56"/>
+                        <circle cx="48" cy="58" r="1.5" fill="#9E2F56"/>
+                        <circle cx="73" cy="56" r="1.4" fill="#9E2F56"/>
+                        <circle cx="77" cy="60" r="1.5" fill="#9E2F56"/>
+                        <path d="M60 57C58 67 55 78 52 88" stroke="#89B86A" stroke-width="2.6" stroke-linecap="round"/>
+                        <circle cx="60" cy="57" r="4" fill="#FFF3B0" stroke="#9E2F56" stroke-width="1.3"/>
+                    </svg>
+                    <div class="min-w-0">
+                        <p class="font-display font-bold text-lg text-cocoa leading-none truncate">Study Corner</p>
+                        <p id="header-animal-chip" class="text-[11px] font-bold text-accentDeep mt-0.5 truncate"></p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="openQuizModal()" aria-label="Open Study Animal Quiz" class="px-2.5 py-1.5 rounded-full sc-card text-[11px] font-extrabold text-cocoa">🐾 Quiz</button>
+                    <button type="button" onclick="requestNotificationPermission()" aria-label="Enable Deadline Alerts" class="w-9 h-9 rounded-full sc-card flex items-center justify-center text-sm font-bold text-accentDeep">🔔</button>
+                </div>
+            </div>
+
+            <!-- Horizontal Theme Pills -->
+            <div id="header-theme-pills" class="flex items-center gap-1.5 overflow-x-auto custom-scroll pb-1"></div>
+        </header>
+
+        <!-- ==================== PAGE 1: LEARNER SUMMARY (MOBILE ROUTINE & PROGRESS) ==================== -->
+        <section id="view-summary" class="view-section space-y-6">
+            <!-- Greeting & Featured Spotlight Hero Card -->
+            <div class="space-y-4">
+                <div>
+                    <h1 id="summary-greeting" class="font-display text-[28px] font-bold text-cocoa leading-tight">Good morning, Learner!</h1>
+                    <p id="summary-subtitle" class="text-xs font-semibold text-cocoaLight mt-1"></p>
+                </div>
+
+                <div id="summary-spotlight-card" class="rounded-[28px] sc-spotlight p-5 space-y-4"></div>
+            </div>
+
+            <!-- Segmented Timeframe Switcher (Week / Month / Year) + Progress Card -->
+            <div class="rounded-[28px] sc-card p-5 space-y-5">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 class="font-display text-lg font-bold text-cocoa">My Progress</h2>
+                    <div class="inline-flex items-center p-1 rounded-full sc-subtle gap-1">
+                        <button type="button" id="sf-week" onclick="setSummaryTimeframe('week')" class="px-3 py-1 rounded-full text-[11px] font-extrabold tab-pill-active">Week</button>
+                        <button type="button" id="sf-month" onclick="setSummaryTimeframe('month')" class="px-3 py-1 rounded-full text-[11px] font-extrabold text-cocoaLight">Month</button>
+                        <button type="button" id="sf-year" onclick="setSummaryTimeframe('year')" class="px-3 py-1 rounded-full text-[11px] font-extrabold text-cocoaLight">Year</button>
+                    </div>
+                </div>
+
+                <!-- Best Subject by Marks + Trend Line -->
+                <div id="summary-best-subject-box" class="p-4 rounded-2xl sc-subtle space-y-2"></div>
+
+                <!-- Weekly Focus Time vs Target + Study Animal -->
+                <div id="summary-focus-animal-grid" class="grid grid-cols-1 gap-3.5"></div>
+
+                <!-- 5 Quiz Answers Compact Breakdown -->
+                <div id="summary-quiz-card" class="p-4 rounded-2xl sc-subtle space-y-2"></div>
+            </div>
+
+            <!-- Numbered Study Steps & Remember for Tests -->
+            <div class="rounded-[28px] sc-card p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-display text-lg font-bold text-cocoa">Today's Study Steps</h2>
+                    <button type="button" onclick="switchView('todos')" class="text-xs font-extrabold text-accentDeep">To-Do List →</button>
+                </div>
+                <div id="summary-numbered-steps" class="space-y-3"></div>
+                <button type="button" onclick="openQuickAddModal()" class="sc-btn w-full py-3.5 rounded-full text-xs font-extrabold">+ Add Study Item</button>
+            </div>
+
+            <!-- Remember for Tests Spotlight -->
+            <div class="rounded-[28px] sc-card p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-display text-lg font-bold text-cocoa">Remember for Tests</h2>
+                    <button type="button" onclick="switchView('tests')" class="text-xs font-extrabold text-accentDeep">All Tests →</button>
+                </div>
+                <div id="summary-tests-cards" class="space-y-3"></div>
+            </div>
+
+            <!-- Menu Directory of All App Pages -->
+            <div class="rounded-[28px] sc-card p-5 space-y-3.5">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-display text-lg font-bold text-cocoa">App Menu</h2>
+                    <span class="text-[11px] font-extrabold text-cocoaLight">10 Pages</span>
+                </div>
+                <div id="summary-menu-list" class="grid grid-cols-1 gap-2"></div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 2: FOLDERS — SOURCE LINKS & TOPIC NOTES ==================== -->
+        <section id="view-subjects" class="view-section hidden space-y-6">
+            <div class="rounded-[28px] sc-card p-5 space-y-5">
+                <div>
+                    <span class="px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-accentSoft text-accentDeep">7 SUBJECT FOLDERS</span>
+                    <h2 class="font-display text-2xl font-bold text-cocoa mt-1">Source Links & Topic Notes</h2>
+                    <p class="text-xs text-cocoaLight mt-0.5">Select a subject folder and tag every source link and note with its exact <strong>Topic / Subtopic</strong>.</p>
+                </div>
+
+                <!-- 7 Subject Folder Pills -->
+                <div id="folder-subject-tabs" class="flex flex-wrap gap-1.5"></div>
+
+                <!-- Active Folder Banner -->
+                <div id="folder-active-banner" class="p-4 rounded-2xl sc-spotlight flex items-center justify-between gap-3"></div>
+
+                <!-- Add Source Material Link Form -->
+                <form id="folder-link-form" onsubmit="addFolderSourceLink(event)" class="p-4 rounded-2xl sc-subtle space-y-3">
+                    <p class="text-xs font-extrabold text-cocoa">1. Add Source Material Link</p>
+                    <div>
+                        <label for="flink-subject" class="block text-[11px] font-bold text-cocoaLight mb-1">Subject</label>
+                        <select id="flink-subject" class="w-full px-3.5 py-2.5 rounded-xl sc-card text-xs font-bold text-cocoa"></select>
+                    </div>
+                    <div>
+                        <label for="flink-topic" class="block text-[11px] font-bold text-cocoaLight mb-1">Topic / Subtopic</label>
+                        <input id="flink-topic" type="text" required placeholder="e.g. Newton's Laws / Momentum / Euclidean Geometry" class="w-full px-3.5 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                    </div>
+                    <div>
+                        <label for="flink-title" class="block text-[11px] font-bold text-cocoaLight mb-1">Source Title</label>
+                        <input id="flink-title" type="text" required placeholder="e.g. Past Paper Memo or Revision Video" class="w-full px-3.5 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                    </div>
+                    <div>
+                        <label for="flink-url" class="block text-[11px] font-bold text-cocoaLight mb-1">Source URL</label>
+                        <input id="flink-url" type="url" required placeholder="https://example.com/resource" class="w-full px-3.5 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                    </div>
+                    <div>
+                        <label for="flink-note" class="block text-[11px] font-bold text-cocoaLight mb-1">Quick Note (Optional)</label>
+                        <input id="flink-note" type="text" placeholder="e.g. Worked examples on impulse" class="w-full px-3.5 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                    </div>
+                    <button type="submit" class="sc-btn w-full py-3 rounded-full text-xs font-extrabold">+ Save Source Link</button>
+                </form>
+
+                <!-- Add Topic Note / Subtopic File Form -->
+                <form id="folder-note-form" onsubmit="addFolderTopicNote(event)" class="p-4 rounded-2xl sc-subtle space-y-3">
+                    <p class="text-xs font-extrabold text-cocoa">2. Add Topic Note / File</p>
+                    <div>
+                        <label for="fnote-subject" class="block text-[11px] font-bold text-cocoaLight mb-1">Subject</label>
+                        <select id="fnote-subject" class="w-full px-3.5 py-2.5 rounded-xl sc-card text-xs font-bold text-cocoa"></select>
+                    </div>
+                    <div>
+                        <label for="fnote-topic" class="block text-[11px] font-bold text-cocoaLight mb-1">Topic / Subtopic</label>
+                        <input id="fnote-topic" type="text" required placeholder="e.g. Circle Geometry / Meiosis / Transactional Writing" class="w-full px-3.5 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="fnote-title" class="block text-[11px] font-bold text-cocoaLight mb-1">Note / File Title</label>
+                            <input id="fnote-title" type="text" required placeholder="e.g. Key Theorems & Steps" class="w-full px-3.5 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                        </div>
+                        <div>
+                            <label for="fnote-category" class="block text-[11px] font-bold text-cocoaLight mb-1">File Category</label>
+                            <select id="fnote-category" class="w-full px-3.5 py-2.5 rounded-xl sc-card text-xs font-bold text-cocoa">
+                                <option value="Study Notes">Study Notes</option>
+                                <option value="Summary Sheet">Summary Sheet</option>
+                                <option value="Past Paper File">Past Paper File</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="fnote-body" class="block text-[11px] font-bold text-cocoaLight mb-1">Subtopic Notes</label>
+                        <textarea id="fnote-body" rows="4" required placeholder="Write clear topic & subtopic notes..." class="w-full px-3.5 py-2.5 rounded-xl sc-card text-xs text-cocoa"></textarea>
+                    </div>
+                    <button type="submit" class="sc-btn w-full py-3 rounded-full text-xs font-extrabold">+ Save Topic Note</button>
+                </form>
+
+                <!-- Filter & Search -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center gap-1.5 p-1 rounded-full sc-subtle">
+                        <button type="button" id="ffilt-all" onclick="setFolderFilter('all')" class="flex-1 py-1.5 rounded-full text-[11px] font-extrabold tab-pill-active">All</button>
+                        <button type="button" id="ffilt-links" onclick="setFolderFilter('links')" class="flex-1 py-1.5 rounded-full text-[11px] font-extrabold text-cocoaLight">Links</button>
+                        <button type="button" id="ffilt-notes" onclick="setFolderFilter('notes')" class="flex-1 py-1.5 rounded-full text-[11px] font-extrabold text-cocoaLight">Notes</button>
+                    </div>
+                    <input id="folder-topic-search" type="search" oninput="renderFolderContents()" placeholder="Search topic, subtopic, or title..." class="w-full px-4 py-2.5 rounded-full sc-subtle text-xs font-semibold text-cocoa">
+                </div>
+
+                <!-- Folder Items List -->
+                <div id="folder-items-container" class="space-y-5"></div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 3: PAST PAPERS — TEST (TOPIC REVISION) VS EXAM ==================== -->
+        <section id="view-papers" class="view-section hidden space-y-6">
+            <div class="rounded-[28px] sc-card p-5 space-y-5">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <span class="px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-accentSoft text-accentDeep">MARKS & AVERAGES</span>
+                        <h2 class="font-display text-2xl font-bold text-cocoa mt-1">Tests & Exams</h2>
+                        <p class="text-xs text-cocoaLight mt-0.5">Log a <strong>Test</strong> (topic revision) or <strong>Exam</strong> (full paper) with marks for automatic averages.</p>
+                    </div>
+                    <div id="papers-overall-avg-box" class="px-3.5 py-2 rounded-2xl sc-subtle text-right shrink-0"></div>
+                </div>
+
+                <form id="paper-form" onsubmit="addPastPaperEntry(event)" class="p-4 rounded-2xl sc-subtle space-y-3">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="paper-subject" class="block text-[11px] font-bold text-cocoaLight mb-1">Subject</label>
+                            <select id="paper-subject" class="w-full px-3 py-2.5 rounded-xl sc-card text-xs font-bold text-cocoa"></select>
+                        </div>
+                        <div>
+                            <label for="paper-kind" class="block text-[11px] font-bold text-cocoaLight mb-1">Type</label>
+                            <select id="paper-kind" onchange="togglePaperTopicHint()" class="w-full px-3 py-2.5 rounded-xl sc-card text-xs font-bold text-cocoa">
+                                <option value="Test">Test (Topic Revision)</option>
+                                <option value="Exam">Exam (Full Paper)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="paper-title" class="block text-[11px] font-bold text-cocoaLight mb-1">Test / Paper Title</label>
+                        <input id="paper-title" type="text" required placeholder="e.g. Momentum Revision Test or Nov P1" class="w-full px-3.5 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                    </div>
+                    <div>
+                        <label for="paper-topic" class="block text-[11px] font-bold text-cocoaLight mb-1">Topic / Subtopic</label>
+                        <input id="paper-topic" type="text" placeholder="e.g. Newton's Laws / Quadratic Equations" class="w-full px-3.5 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="paper-got" class="block text-[11px] font-bold text-cocoaLight mb-1">Marks Obtained</label>
+                            <input id="paper-got" type="number" min="0" max="500" step="0.5" required placeholder="38" class="w-full px-3.5 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                        </div>
+                        <div>
+                            <label for="paper-total" class="block text-[11px] font-bold text-cocoaLight mb-1">Total Marks</label>
+                            <input id="paper-total" type="number" min="1" max="500" step="0.5" required placeholder="50" class="w-full px-3.5 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                        </div>
+                    </div>
+                    <button type="submit" class="sc-btn w-full py-3 rounded-full text-xs font-extrabold">+ Add Mark</button>
+                </form>
+
+                <!-- Subject Averages Breakdown -->
+                <div id="papers-subject-averages" class="space-y-2"></div>
+
+                <!-- Filter Controls -->
+                <div class="flex items-center justify-between gap-2">
+                    <div class="inline-flex items-center p-1 rounded-full sc-subtle gap-1">
+                        <button type="button" id="pfilt-All" onclick="setPaperKindFilter('All')" class="px-3 py-1 rounded-full text-[11px] font-extrabold tab-pill-active">All</button>
+                        <button type="button" id="pfilt-Test" onclick="setPaperKindFilter('Test')" class="px-3 py-1 rounded-full text-[11px] font-extrabold text-cocoaLight">Tests</button>
+                        <button type="button" id="pfilt-Exam" onclick="setPaperKindFilter('Exam')" class="px-3 py-1 rounded-full text-[11px] font-extrabold text-cocoaLight">Exams</button>
+                    </div>
+                    <select id="paper-filter-subject" onchange="renderPastPapersView()" class="px-3 py-1.5 rounded-full sc-subtle text-[11px] font-extrabold text-cocoa">
+                        <option value="ALL">All 7 Subjects</option>
+                    </select>
+                </div>
+
+                <!-- Logged Entries -->
+                <div id="papers-entries-list" class="space-y-2.5"></div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 4: STUDY TIME TRACKER ==================== -->
+        <section id="view-time" class="view-section hidden space-y-6">
+            <div class="rounded-[28px] sc-card p-5 space-y-5">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <span class="px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-accentSoft text-accentDeep">STUDY TIME</span>
+                        <h2 class="font-display text-2xl font-bold text-cocoa mt-1">Time by Subject</h2>
+                    </div>
+                    <span id="study-time-total-pill" class="px-3 py-1.5 rounded-full sc-subtle text-xs font-extrabold text-cocoa"></span>
+                </div>
+
+                <form id="manual-time-form" onsubmit="addManualStudyMinutes(event)" class="p-4 rounded-2xl sc-subtle space-y-3">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="mtime-subject" class="block text-[11px] font-bold text-cocoaLight mb-1">Subject</label>
+                            <select id="mtime-subject" class="w-full px-3 py-2.5 rounded-xl sc-card text-xs font-bold text-cocoa"></select>
+                        </div>
+                        <div>
+                            <label for="mtime-minutes" class="block text-[11px] font-bold text-cocoaLight mb-1">Minutes</label>
+                            <input id="mtime-minutes" type="number" min="1" max="600" step="1" value="30" required class="w-full px-3 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                        </div>
+                    </div>
+                    <button type="submit" class="sc-btn w-full py-3 rounded-full text-xs font-extrabold">+ Log Study Time</button>
+                </form>
+
+                <div id="study-time-subjects-list" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 5: TO-DO LIST ==================== -->
+        <section id="view-todos" class="view-section hidden space-y-6">
+            <div class="rounded-[28px] sc-card p-5 space-y-5">
+                <div>
+                    <span class="px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-accentSoft text-accentDeep">TO-DO LIST</span>
+                    <h2 class="font-display text-2xl font-bold text-cocoa mt-1">Subject Tasks</h2>
+                </div>
+
+                <form id="todo-form" onsubmit="addTodoTask(event)" class="p-4 rounded-2xl sc-subtle space-y-3">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="todo-subject" class="block text-[11px] font-bold text-cocoaLight mb-1">Subject</label>
+                            <select id="todo-subject" class="w-full px-3 py-2.5 rounded-xl sc-card text-xs font-bold text-cocoa"></select>
+                        </div>
+                        <div>
+                            <label for="todo-due" class="block text-[11px] font-bold text-cocoaLight mb-1">Due Date</label>
+                            <input id="todo-due" type="date" class="w-full px-3 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="todo-title" class="block text-[11px] font-bold text-cocoaLight mb-1">Task</label>
+                        <input id="todo-title" type="text" required placeholder="e.g. Revise momentum problems" class="w-full px-3.5 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                    </div>
+                    <button type="submit" class="sc-btn w-full py-3 rounded-full text-xs font-extrabold">+ Add Task</button>
+                </form>
+
+                <select id="todo-filter-subject" onchange="renderTodosView()" class="w-full px-4 py-2 rounded-full sc-subtle text-xs font-extrabold text-cocoa">
+                    <option value="ALL">All 7 Subjects</option>
+                </select>
+
+                <div id="todos-list-container" class="space-y-2.5"></div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 6: TOPIC LINK VAULT ==================== -->
+        <section id="view-links" class="view-section hidden space-y-6">
+            <div class="rounded-[28px] sc-card p-5 space-y-5">
+                <div>
+                    <span class="px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-accentSoft text-accentDeep">LINK VAULT</span>
+                    <h2 class="font-display text-2xl font-bold text-cocoa mt-1">Study Links by Topic</h2>
+                </div>
+
+                <form id="vault-link-form" onsubmit="addVaultLink(event)" class="p-4 rounded-2xl sc-subtle space-y-3">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="vlink-subject" class="block text-[11px] font-bold text-cocoaLight mb-1">Subject</label>
+                            <select id="vlink-subject" class="w-full px-3 py-2.5 rounded-xl sc-card text-xs font-bold text-cocoa"></select>
+                        </div>
+                        <div>
+                            <label for="vlink-topic" class="block text-[11px] font-bold text-cocoaLight mb-1">Topic / Subtopic</label>
+                            <input id="vlink-topic" type="text" required placeholder="e.g. Euclidean Geometry" class="w-full px-3 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="vlink-title" class="block text-[11px] font-bold text-cocoaLight mb-1">Title</label>
+                        <input id="vlink-title" type="text" required placeholder="e.g. Circle Theorem Notes" class="w-full px-3.5 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                    </div>
+                    <div>
+                        <label for="vlink-url" class="block text-[11px] font-bold text-cocoaLight mb-1">URL</label>
+                        <input id="vlink-url" type="url" required placeholder="https://example.com" class="w-full px-3.5 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                    </div>
+                    <button type="submit" class="sc-btn w-full py-3 rounded-full text-xs font-extrabold">+ Save Link</button>
+                </form>
+
+                <div class="space-y-2">
+                    <select id="vlink-filter-subject" onchange="renderLinksVaultView()" class="w-full px-4 py-2 rounded-full sc-subtle text-xs font-extrabold text-cocoa">
+                        <option value="ALL">All 7 Subjects</option>
+                    </select>
+                    <input id="vlink-search" type="search" oninput="renderLinksVaultView()" placeholder="Search topic or title..." class="w-full px-4 py-2 rounded-full sc-subtle text-xs font-semibold text-cocoa">
+                </div>
+
+                <div id="vault-links-list" class="space-y-2.5"></div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 7: MON–FRI SCHOOL TIMETABLE GRID ==================== -->
+        <section id="view-schedule" class="view-section hidden space-y-6">
+            <div class="rounded-[28px] sc-card p-5 space-y-5">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <span class="px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-accentSoft text-accentDeep">TIMETABLE</span>
+                        <h2 class="font-display text-2xl font-bold text-cocoa mt-1">Class Schedule</h2>
+                    </div>
+                    <div class="inline-flex items-center p-1 rounded-full sc-subtle gap-1">
+                        <button type="button" id="sched-mode-week" onclick="setScheduleMode('week')" class="px-3 py-1 rounded-full text-[11px] font-extrabold tab-pill-active">Week</button>
+                        <button type="button" id="sched-mode-day" onclick="setScheduleMode('day')" class="px-3 py-1 rounded-full text-[11px] font-extrabold text-cocoaLight">Day</button>
+                    </div>
+                </div>
+
+                <form id="schedule-form" onsubmit="addScheduleSlot(event)" class="p-4 rounded-2xl sc-subtle space-y-3">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="sched-day" class="block text-[11px] font-bold text-cocoaLight mb-1">Day</label>
+                            <select id="sched-day" class="w-full px-3 py-2.5 rounded-xl sc-card text-xs font-bold text-cocoa">
+                                <option>Monday</option>
+                                <option>Tuesday</option>
+                                <option>Wednesday</option>
+                                <option>Thursday</option>
+                                <option>Friday</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="sched-time" class="block text-[11px] font-bold text-cocoaLight mb-1">Time</label>
+                            <input id="sched-time" type="text" required placeholder="08:00 - 09:00" class="w-full px-3 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="sched-subject" class="block text-[11px] font-bold text-cocoaLight mb-1">Subject</label>
+                            <select id="sched-subject" class="w-full px-3 py-2.5 rounded-xl sc-card text-xs font-bold text-cocoa"></select>
+                        </div>
+                        <div>
+                            <label for="sched-room" class="block text-[11px] font-bold text-cocoaLight mb-1">Room / Teacher</label>
+                            <input id="sched-room" type="text" placeholder="Room 12 • Mr Dlamini" class="w-full px-3 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                        </div>
+                    </div>
+                    <button type="submit" class="sc-btn w-full py-3 rounded-full text-xs font-extrabold">+ Add Class Slot</button>
+                </form>
+
+                <div id="schedule-day-picker" class="hidden flex-wrap gap-1.5"></div>
+                <div id="schedule-grid-container" class="overflow-x-auto custom-scroll"></div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 8: STUDY CALENDAR & EXTERNAL ALERTS ==================== -->
+        <section id="view-calendar" class="view-section hidden space-y-6">
+            <div class="rounded-[28px] sc-card p-5 space-y-5">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <span class="px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-accentSoft text-accentDeep">CALENDAR</span>
+                        <h2 class="font-display text-2xl font-bold text-cocoa mt-1">Study Dates & Alerts</h2>
+                    </div>
+                    <button type="button" onclick="triggerTestAlertNow()" class="sc-btn px-3.5 py-2 rounded-full text-[11px] font-extrabold">🔔 Test Alert</button>
+                </div>
+
+                <form id="calendar-event-form" onsubmit="addCalendarEvent(event)" class="p-4 rounded-2xl sc-subtle space-y-3">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="cal-date" class="block text-[11px] font-bold text-cocoaLight mb-1">Date</label>
+                            <input id="cal-date" type="date" required class="w-full px-3 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                        </div>
+                        <div>
+                            <label for="cal-subject" class="block text-[11px] font-bold text-cocoaLight mb-1">Subject</label>
+                            <select id="cal-subject" class="w-full px-3 py-2.5 rounded-xl sc-card text-xs font-bold text-cocoa"></select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="cal-title" class="block text-[11px] font-bold text-cocoaLight mb-1">Event / Deadline</label>
+                        <input id="cal-title" type="text" required placeholder="e.g. Biology Control Test" class="w-full px-3.5 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                    </div>
+                    <button type="submit" class="sc-btn w-full py-3 rounded-full text-xs font-extrabold">+ Add Event</button>
+                </form>
+
+                <div class="p-4 rounded-2xl sc-subtle space-y-3">
+                    <div class="flex items-center justify-between">
+                        <button type="button" onclick="shiftCalendarMonth(-1)" class="px-3 py-1 rounded-full sc-card text-xs font-extrabold text-cocoa">‹</button>
+                        <h3 id="calendar-month-label" class="font-display text-base font-bold text-cocoa"></h3>
+                        <button type="button" onclick="shiftCalendarMonth(1)" class="px-3 py-1 rounded-full sc-card text-xs font-extrabold text-cocoa">›</button>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-extrabold text-cocoaLight">
+                        <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+                    </div>
+                    <div id="calendar-days-grid" class="grid grid-cols-7 gap-1"></div>
+                </div>
+
+                <div class="p-4 rounded-2xl sc-subtle space-y-2.5">
+                    <h3 id="calendar-selected-heading" class="font-display text-sm font-bold text-cocoa">Selected Date Events</h3>
+                    <div id="calendar-day-events" class="space-y-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 9: REMEMBER FOR TESTS ==================== -->
+        <section id="view-tests" class="view-section hidden space-y-6">
+            <div class="rounded-[28px] sc-card p-5 space-y-5">
+                <div>
+                    <span class="px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-accentSoft text-accentDeep">TEST PREP</span>
+                    <h2 class="font-display text-2xl font-bold text-cocoa mt-1">Remember for Tests</h2>
+                </div>
+
+                <form id="test-reminder-form" onsubmit="addTestReminder(event)" class="p-4 rounded-2xl sc-subtle space-y-3">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="test-subject" class="block text-[11px] font-bold text-cocoaLight mb-1">Subject</label>
+                            <select id="test-subject" class="w-full px-3 py-2.5 rounded-xl sc-card text-xs font-bold text-cocoa"></select>
+                        </div>
+                        <div>
+                            <label for="test-date" class="block text-[11px] font-bold text-cocoaLight mb-1">Date</label>
+                            <input id="test-date" type="date" required class="w-full px-3 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="test-title" class="block text-[11px] font-bold text-cocoaLight mb-1">Test Name</label>
+                        <input id="test-title" type="text" required placeholder="e.g. Physical Science Test" class="w-full px-3.5 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                    </div>
+                    <div>
+                        <label for="test-note" class="block text-[11px] font-bold text-cocoaLight mb-1">Key Note / Formula</label>
+                        <input id="test-note" type="text" required placeholder="e.g. Check units & bring calculator" class="w-full px-3.5 py-2.5 rounded-xl sc-card text-xs text-cocoa">
+                    </div>
+                    <button type="submit" class="sc-btn w-full py-3 rounded-full text-xs font-extrabold">+ Add Test Reminder</button>
+                </form>
+
+                <div id="tests-full-list" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 10: CUSTOM FOCUS TIMER (MAX 3 HOURS) & SOUND GENERATOR ==================== -->
+        <section id="view-timer" class="view-section hidden space-y-6">
+            <div class="rounded-[28px] sc-card p-5 space-y-5 text-center">
+                <div>
+                    <span class="px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-accentSoft text-accentDeep">MAX 3 HOURS</span>
+                    <h2 class="font-display text-2xl font-bold text-cocoa mt-1">Focus Timer & Writing Noise</h2>
+                    <p class="text-xs text-cocoaLight mt-0.5">Set any time up to <strong>3 hours (180 mins)</strong>—no intervals.</p>
+                </div>
+
+                <div class="p-4 rounded-2xl sc-subtle space-y-3 text-left">
+                    <div>
+                        <label for="timer-subject-select" class="block text-[11px] font-bold text-cocoaLight mb-1">Subject</label>
+                        <select id="timer-subject-select" class="w-full px-3 py-2.5 rounded-xl sc-card text-xs font-bold text-cocoa"></select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="timer-custom-hours" class="block text-[11px] font-bold text-cocoaLight mb-1">Hours (0–3)</label>
+                            <input id="timer-custom-hours" type="number" min="0" max="3" step="1" value="0" oninput="applyCustomTimerInput()" onchange="applyCustomTimerInput()" class="w-full px-3 py-2.5 rounded-xl sc-card text-xs font-bold text-cocoa">
+                        </div>
+                        <div>
+                            <label for="timer-custom-minutes" class="block text-[11px] font-bold text-cocoaLight mb-1">Minutes (0–59)</label>
+                            <input id="timer-custom-minutes" type="number" min="0" max="59" step="1" value="25" oninput="applyCustomTimerInput()" onchange="applyCustomTimerInput()" class="w-full px-3 py-2.5 rounded-xl sc-card text-xs font-bold text-cocoa">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="timer-display" class="font-display text-5xl font-bold text-cocoa tracking-tight py-1">25:00</div>
+
+                <div class="flex justify-center gap-2.5">
+                    <button type="button" id="timer-start-btn" onclick="toggleFocusTimer()" class="sc-btn px-6 py-3 rounded-full text-xs font-extrabold">Start Focus</button>
+                    <button type="button" onclick="resetFocusTimer()" class="px-4 py-3 rounded-full sc-subtle text-xs font-bold text-cocoa">Reset</button>
+                </div>
+
+                <div class="p-4 rounded-2xl sc-subtle space-y-3 text-left">
+                    <p class="text-xs font-extrabold text-cocoa">✍️ Pen-on-Paper & Ambient Sound</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="sound-btn-off" onclick="setFocusSoundType('off')" class="px-3 py-2 rounded-xl sc-btn text-[11px] font-extrabold text-center">Off</button>
+                        <button type="button" id="sound-btn-pen" onclick="setFocusSoundType('pen')" class="px-3 py-2 rounded-xl sc-card text-[11px] font-extrabold text-cocoa text-center">✍️ Pen & Paper</button>
+                        <button type="button" id="sound-btn-rain" onclick="setFocusSoundType('rain')" class="px-3 py-2 rounded-xl sc-card text-[11px] font-extrabold text-cocoa text-center">🌧️ Rain</button>
+                        <button type="button" id="sound-btn-pink" onclick="setFocusSoundType('pink')" class="px-3 py-2 rounded-xl sc-card text-[11px] font-extrabold text-cocoa text-center">🩷 Pink Noise</button>
+                    </div>
+                    <div>
+                        <label for="writing-noise-volume" class="block text-[11px] font-bold text-cocoaLight mb-1">Volume</label>
+                        <input id="writing-noise-volume" type="range" min="0" max="1" step="0.02" value="0.35" oninput="updateWritingNoiseGain(this.value)" class="w-full accent-pink-600">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sticky 5-Item Bottom Navigation Bar with Raised Center (+) Quick-Add Pill -->
+        <nav aria-label="Bottom App Navigation" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[70] w-[calc(100%-2.5rem)] max-w-[408px] rounded-full sc-card px-2.5 py-1.5 flex items-center justify-between gap-1">
+            <button type="button" id="bnav-summary" onclick="switchView('summary')" class="flex-1 py-2 px-1.5 rounded-full text-[11px] font-extrabold flex flex-col items-center justify-center gap-0.5 tab-pill-active">
+                <span>🏠</span>
+                <span>Home</span>
+            </button>
+            <button type="button" id="bnav-subjects" onclick="switchView('subjects')" class="flex-1 py-2 px-1.5 rounded-full text-[11px] font-extrabold flex flex-col items-center justify-center gap-0.5 text-cocoa">
+                <span>📁</span>
+                <span>Folders</span>
+            </button>
+            <button type="button" onclick="openQuickAddModal()" aria-label="Quick Add" class="w-12 h-12 rounded-full sc-btn flex items-center justify-center text-xl font-extrabold shrink-0 -mt-3">
+                +
+            </button>
+            <button type="button" id="bnav-timer" onclick="switchView('timer')" class="flex-1 py-2 px-1.5 rounded-full text-[11px] font-extrabold flex flex-col items-center justify-center gap-0.5 text-cocoa">
+                <span>✍️</span>
+                <span>Timer</span>
+            </button>
+            <button type="button" onclick="openMobileDrawer()" class="flex-1 py-2 px-1.5 rounded-full text-[11px] font-extrabold flex flex-col items-center justify-center gap-0.5 text-cocoa">
+                <span>☰</span>
+                <span>Menu</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Hidden File Input for JSON Restore -->
+    <input id="restore-json-input" type="file" accept="application/json,.json" onchange="handleRestoreFileChange(event)" class="hidden">
+
+    <script>
+        // =====================================================================
+        // GLOBAL ERROR & UNHANDLED PROMISE SAFETY GUARDS
+        // =====================================================================
+        window.addEventListener('error', event => {
+            console.error('Study Corner error:', event.error || event.message);
+            showToast('Handled a minor issue safely so your study workspace stays active.', 'warn');
+        });
+
+        window.addEventListener('unhandledrejection', event => {
+            console.error('Study Corner rejected promise:', event.reason);
+            showToast('A background action was safely caught.', 'warn');
+        });
+
+        // =====================================================================
+        // CONSTANTS, SUBJECTS, THEMES, ANIMALS & STORAGE MIGRATION (v13 -> v4)
+        // =====================================================================
+        const STORAGE_KEY = 'study_corner_v14_state';
+        const LEGACY_STORAGE_KEYS = [
+            'study_corner_v13_state',
+            'study_corner_v12_state',
+            'study_corner_v11_state',
+            'study_corner_v10_state',
+            'study_corner_v9_state',
+            'study_corner_v8_state',
+            'study_corner_v7_state',
+            'study_corner_v6_state',
+            'study_corner_v5_state',
+            'study_corner_v4_state',
+            'study_corner_final_v1'
+        ];
+
+        const SUBJECTS = [
+            { id: 'maths', name: 'Mathematics', emoji: '📐' },
+            { id: 'english', name: 'English', emoji: '📖' },
+            { id: 'afrikaans', name: 'Afrikaans', emoji: '🗣️' },
+            { id: 'geography', name: 'Geography', emoji: '🌍' },
+            { id: 'lo', name: 'Life Orientation', emoji: '🌱' },
+            { id: 'physical-science', name: 'Physical Science', emoji: '⚛️' },
+            { id: 'biology', name: 'Biology', emoji: '🧬' }
+        ];
+
+        const THEMES = [
+            { id: 'strawberry-matcha', name: 'Strawberry Matcha', badge: '🍓🍵', dot: '#e55b89' },
+            { id: 'coquette-gloss', name: 'Coquette Gloss', badge: '🎀', dot: '#e84b8a' },
+            { id: 'sunlit-peach', name: 'Sunlit Peach', badge: '🍑', dot: '#e06c2e' },
+            { id: 'lavender-clouds', name: 'Lavender Clouds', badge: '🪻', dot: '#7a59d1' },
+            { id: 'swan-lake-noir', name: 'Swan Lake Noir', badge: '🦢', dot: '#f3f4f6' }
+        ];
+
+        const ANIMALS = {
+            bunny: { name: 'Bunny', emoji: '🐰', tagline: 'Quick, lively bursts & frequent check-ins' },
+            bear: { name: 'Bear', emoji: '🧸', tagline: 'Deep, steady, unhurried focus blocks' },
+            koala: { name: 'Koala', emoji: '🐨', tagline: 'Calm, restorative, gentle pacing' },
+            deer: { name: 'Deer', emoji: '🦌', tagline: 'Mindful, organized, quiet clarity' },
+            fox: { name: 'Fox', emoji: '🦊', tagline: 'Clever, adaptable, topic-by-topic problem solving' }
+        };
+
+        const PAGES = [
+            { id: 'summary', label: 'Summary', icon: '🏠', desc: 'Best subject, weekly focus time, animal & menu' },
+            { id: 'subjects', label: 'Folders & Notes', icon: '📁', desc: '7 folders with source links & topic notes' },
+            { id: 'papers', label: 'Tests & Exams', icon: '📊', desc: 'Topic tests vs full exams & subject averages' },
+            { id: 'time', label: 'Study Time', icon: '⏳', desc: 'Minutes & hours studied per subject' },
+            { id: 'todos', label: 'To-Do List', icon: '✅', desc: 'Subject tasks & due dates' },
+            { id: 'links', label: 'Link Vault', icon: '🔗', desc: 'All links organized by subject & topic' },
+            { id: 'schedule', label: 'Timetable', icon: '⏰', desc: 'Mon–Fri school class grid' },
+            { id: 'calendar', label: 'Calendar', icon: '🗓️', desc: 'Dates, deadlines & browser alerts' },
+            { id: 'tests', label: 'Remember Tests', icon: '📝', desc: 'Test reminders & prep checklists' },
+            { id: 'timer', label: 'Focus Timer', icon: '✍️', desc: 'Up to 3 hrs + pen & paper writing noise' }
+        ];
+
+        function getTodayIsoDate() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function addDaysIso(daysOffset) {
+            const dt = new Date();
+            dt.setDate(dt.getDate() + daysOffset);
+            const y = dt.getFullYear();
+            const m = String(dt.getMonth() + 1).padStart(2, '0');
+            const d = String(dt.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function createDefaultState() {
+            const today = getTodayIsoDate();
+            return {
+                theme: 'strawberry-matcha',
+                activeView: 'summary',
+                summaryTimeframe: 'week',
+                selectedFolderSubject: 'maths',
+                folderFilter: 'all',
+                paperKindFilter: 'All',
+                scheduleMode: 'week',
+                selectedScheduleDay: 'Monday',
+                calendarMonthOffset: 0,
+                selectedCalendarDate: today,
+                quizCompleted: false,
+                profile: {
+                    nameGrade: 'Learner • Grade 11',
+                    targetAvg: 75,
+                    weeklyTargetHours: 12,
+                    animal: 'fox',
+                    hurdle: 'Keeping topics organized & staying consistent'
+                },
+                studyStreakDays: 5,
+                studyMinutesBySubject: {
+                    maths: 150,
+                    english: 95,
+                    afrikaans: 70,
+                    geography: 85,
+                    lo: 45,
+                    'physical-science': 135,
+                    biology: 115
+                },
+                folderLinks: [
+                    {
+                        id: 'fl-1',
+                        subjectId: 'physical-science',
+                        topic: 'Newton\'s Laws & Momentum',
+                        title: 'Momentum & Impulse Worked Problems',
+                        url: 'https://www.khanacademy.org/science/physics/linear-momentum',
+                        note: 'Check sign conventions for opposite directions'
+                    },
+                    {
+                        id: 'fl-2',
+                        subjectId: 'maths',
+                        topic: 'Euclidean Geometry',
+                        title: 'Circle Theorems & Riders Guide',
+                        url: 'https://www.khanacademy.org/math/geometry',
+                        note: 'Practice cyclic quad and tangent-chord reasons'
+                    }
+                ],
+                folderNotes: [
+                    {
+                        id: 'fn-1',
+                        subjectId: 'biology',
+                        topic: 'Photosynthesis & Leaf Structure',
+                        title: 'Light Phase vs Calvin Cycle Notes',
+                        category: 'Study Notes',
+                        body: 'Light-dependent reactions take place in thylakoid membranes; the Calvin cycle runs in the stroma.'
+                    },
+                    {
+                        id: 'fn-2',
+                        subjectId: 'geography',
+                        topic: 'Fluvial Processes',
+                        title: 'Meanders & Oxbow Lake Summary',
+                        category: 'Summary Sheet',
+                        body: 'Erosion occurs on the outer concave bank; deposition builds the inner slip-off slope.'
+                    }
+                ],
+                papers: [
+                    { id: 'pp-1', subjectId: 'maths', kind: 'Test', title: 'Euclidean Geometry Topic Test', topic: 'Circle Theorems', got: 23, total: 25 },
+                    { id: 'pp-2', subjectId: 'maths', kind: 'Exam', title: 'June Paper 1', topic: 'Full Paper 1', got: 74, total: 100 },
+                    { id: 'pp-3', subjectId: 'physical-science', kind: 'Test', title: 'Momentum & Impulse Drill', topic: 'Momentum', got: 32, total: 40 },
+                    { id: 'pp-4', subjectId: 'biology', kind: 'Test', title: 'Meiosis Revision Check', topic: 'Meiosis', got: 28, total: 30 }
+                ],
+                todos: [
+                    { id: 'td-1', subjectId: 'maths', title: 'Complete 5 Euclidean geometry riders', dueDate: today, done: false },
+                    { id: 'td-2', subjectId: 'physical-science', title: 'Revise Newton\'s 2nd Law & momentum', dueDate: addDaysIso(1), done: false },
+                    { id: 'td-3', subjectId: 'english', title: 'Draft argumentative essay points', dueDate: addDaysIso(2), done: true }
+                ],
+                vaultLinks: [
+                    { id: 'vl-1', subjectId: 'afrikaans', topic: 'Taalleer & Voegwoorde', title: 'Word Order & Conjunctions', url: 'https://www.bbc.co.uk/bitesize', note: 'Review inversion' },
+                    { id: 'vl-2', subjectId: 'lo', topic: 'Study Skills', title: 'Weekly Revision Planning Guide', url: 'https://www.mindtools.com', note: 'Keep balanced rest' }
+                ],
+                scheduleSlots: [
+                    { id: 'sc-1', day: 'Monday', time: '08:00 - 09:00', subjectId: 'maths', room: 'Room 104 • Mrs Naidoo' },
+                    { id: 'sc-2', day: 'Monday', time: '09:00 - 10:00', subjectId: 'physical-science', room: 'Lab 2 • Mr Van Wyk' },
+                    { id: 'sc-3', day: 'Tuesday', time: '08:00 - 09:00', subjectId: 'english', room: 'Room 201 • Ms Khumalo' },
+                    { id: 'sc-4', day: 'Tuesday', time: '10:15 - 11:15', subjectId: 'biology', room: 'Lab 1 • Mrs Botha' },
+                    { id: 'sc-5', day: 'Wednesday', time: '08:00 - 09:00', subjectId: 'geography', room: 'Room 109 • Mr Mokoena' },
+                    { id: 'sc-6', day: 'Thursday', time: '09:00 - 10:00', subjectId: 'afrikaans', room: 'Room 204 • Mev Steyn' },
+                    { id: 'sc-7', day: 'Friday', time: '10:15 - 11:15', subjectId: 'lo', room: 'Hall B • Ms Peters' }
+                ],
+                calendarEvents: [
+                    { id: 'ce-1', date: today, subjectId: 'maths', title: 'Topic Revision: Euclidean Geometry' },
+                    { id: 'ce-2', date: addDaysIso(2), subjectId: 'physical-science', title: 'Momentum & Newton\'s Laws Test' }
+                ],
+                testReminders: [
+                    {
+                        id: 'tr-1',
+                        subjectId: 'physical-science',
+                        title: 'Momentum & Newton\'s Laws Test',
+                        date: addDaysIso(2),
+                        note: 'Bring scientific calculator, ruler & verify units',
+                        checklist: [
+                            { text: 'Revise Fnet = ma & Δp = FΔt', done: true },
+                            { text: 'Complete 2 topic revision tests', done: false }
+                        ]
+                    },
+                    {
+                        id: 'tr-2',
+                        subjectId: 'geography',
+                        title: 'Fluvial & Mapwork Test',
+                        date: addDaysIso(4),
+                        note: 'Pack protractor & 30cm ruler',
+                        checklist: [
+                            { text: 'Check gradient & cross-section steps', done: false }
+                        ]
+                    }
+                ]
+            };
+        }
+
+        function hydrateState(raw) {
+            const base = createDefaultState();
+            if (!raw || typeof raw !== 'object') return base;
+
+            const merged = {
+                ...base,
+                theme: THEMES.some(t => t.id === raw.theme) ? raw.theme : base.theme,
+                activeView: PAGES.some(p => p.id === raw.activeView) ? raw.activeView : base.activeView,
+                summaryTimeframe: ['week', 'month', 'year'].includes(raw.summaryTimeframe) ? raw.summaryTimeframe : base.summaryTimeframe,
+                selectedFolderSubject: SUBJECTS.some(s => s.id === raw.selectedFolderSubject) ? raw.selectedFolderSubject : base.selectedFolderSubject,
+                folderFilter: ['all', 'links', 'notes'].includes(raw.folderFilter) ? raw.folderFilter : base.folderFilter,
+                paperKindFilter: ['All', 'Test', 'Exam'].includes(raw.paperKindFilter) ? raw.paperKindFilter : base.paperKindFilter,
+                scheduleMode: ['week', 'day'].includes(raw.scheduleMode) ? raw.scheduleMode : base.scheduleMode,
+                selectedScheduleDay: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].includes(raw.selectedScheduleDay) ? raw.selectedScheduleDay : base.selectedScheduleDay,
+                calendarMonthOffset: Number.isFinite(Number(raw.calendarMonthOffset)) ? Number(raw.calendarMonthOffset) : 0,
+                selectedCalendarDate: typeof raw.selectedCalendarDate === 'string' && raw.selectedCalendarDate ? raw.selectedCalendarDate : base.selectedCalendarDate,
+                quizCompleted: Boolean(raw.quizCompleted),
+                studyStreakDays: Math.max(0, Math.min(3650, Math.floor(Number(raw.studyStreakDays) || base.studyStreakDays))),
+                profile: {
+                    nameGrade: typeof raw.profile?.nameGrade === 'string' && raw.profile.nameGrade.trim() ? raw.profile.nameGrade.trim() : base.profile.nameGrade,
+                    targetAvg: Math.max(0, Math.min(100, Number(raw.profile?.targetAvg) || base.profile.targetAvg)),
+                    weeklyTargetHours: Math.max(1, Math.min(120, Number(raw.profile?.weeklyTargetHours) || base.profile.weeklyTargetHours)),
+                    animal: ANIMALS[raw.profile?.animal] ? raw.profile.animal : base.profile.animal,
+                    hurdle: typeof raw.profile?.hurdle === 'string' && raw.profile.hurdle.trim() ? raw.profile.hurdle.trim() : base.profile.hurdle
+                },
+                studyMinutesBySubject: { ...base.studyMinutesBySubject },
+                folderLinks: Array.isArray(raw.folderLinks) ? raw.folderLinks : base.folderLinks,
+                folderNotes: Array.isArray(raw.folderNotes) ? raw.folderNotes : base.folderNotes,
+                papers: Array.isArray(raw.papers) ? raw.papers : base.papers,
+                todos: Array.isArray(raw.todos) ? raw.todos : base.todos,
+                vaultLinks: Array.isArray(raw.vaultLinks) ? raw.vaultLinks : base.vaultLinks,
+                scheduleSlots: Array.isArray(raw.scheduleSlots) ? raw.scheduleSlots : base.scheduleSlots,
+                calendarEvents: Array.isArray(raw.calendarEvents) ? raw.calendarEvents : base.calendarEvents,
+                testReminders: Array.isArray(raw.testReminders) ? raw.testReminders : base.testReminders
+            };
+
+            SUBJECTS.forEach(subj => {
+                const v = Number(raw.studyMinutesBySubject?.[subj.id]);
+                if (Number.isFinite(v) && v >= 0) {
+                    merged.studyMinutesBySubject[subj.id] = Math.round(v);
+                }
+            });
+
+            return merged;
+        }
+
+        function loadAppState() {
+            try {
+                const currentRaw = localStorage.getItem(STORAGE_KEY);
+                if (currentRaw) {
+                    return hydrateState(JSON.parse(currentRaw));
+                }
+                for (const oldKey of LEGACY_STORAGE_KEYS) {
+                    const oldRaw = localStorage.getItem(oldKey);
+                    if (oldRaw) {
+                        const migrated = hydrateState(JSON.parse(oldRaw));
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+                        return migrated;
+                    }
+                }
+            } catch (err) {
+                console.error('Error loading state:', err);
+            }
+            const fresh = createDefaultState();
+            saveAppState(fresh);
+            return fresh;
+        }
+
+        let appState = loadAppState();
+
+        function saveAppState(stateObj = appState) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(stateObj));
+            } catch (err) {
+                console.error('Error saving state:', err);
+                showToast('Could not save to browser storage.', 'warn');
+            }
+        }
+
+        // =====================================================================
+        // HELPERS: ESCAPING, SUBJECT LOOKUP, AVERAGES & TOASTS
+        // =====================================================================
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function sanitizeUrl(url) {
+            const trimmed = String(url || '').trim();
+            if (/^https?:\/\//i.test(trimmed)) return trimmed;
+            return 'https://example.com';
+        }
+
+        function getSubjectById(id) {
+            return SUBJECTS.find(s => s.id === id) || SUBJECTS[0];
+        }
+
+        function formatHoursMinutes(totalMins) {
+            const m = Math.max(0, Math.round(Number(totalMins) || 0));
+            const h = Math.floor(m / 60);
+            const rem = m % 60;
+            if (h === 0) return `${rem}m`;
+            return rem === 0 ? `${h}h` : `${h}h ${rem}m`;
+        }
+
+        function computeSubjectStats(subjectId) {
+            const matching = appState.papers.filter(p => p.subjectId === subjectId && Number(p.total) > 0);
+            if (!matching.length) return { count: 0, avgPct: null };
+            const sumPct = matching.reduce((acc, item) => acc + ((Number(item.got) / Number(item.total)) * 100), 0);
+            return {
+                count: matching.length,
+                avgPct: Math.round((sumPct / matching.length) * 10) / 10
+            };
+        }
+
+        function computeOverallAverage() {
+            const valid = appState.papers.filter(p => Number(p.total) > 0);
+            if (!valid.length) return null;
+            const totalPct = valid.reduce((acc, item) => acc + ((Number(item.got) / Number(item.total)) * 100), 0);
+            return Math.round((totalPct / valid.length) * 10) / 10;
+        }
+
+        function getBestSubjectByMarks() {
+            let best = null;
+            SUBJECTS.forEach(subj => {
+                const stats = computeSubjectStats(subj.id);
+                if (stats.avgPct !== null) {
+                    if (!best || stats.avgPct > best.avgPct) {
+                        best = { subject: subj, avgPct: stats.avgPct, count: stats.count };
+                    }
+                }
+            });
+            return best;
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto rounded-2xl sc-card px-3.5 py-2.5 text-xs font-bold text-cocoa flex items-center justify-between gap-2';
+            const icon = type === 'warn' ? '⚠️' : '🌸';
+            toast.innerHTML = `<span>${icon} ${escapeHtml(message)}</span><button type="button" onclick="this.parentElement.remove()" class="text-cocoaLight font-extrabold">✕</button>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                if (toast.parentElement) toast.remove();
+            }, 3800);
+        }
+
+        // =====================================================================
+        // EXTERNAL BROWSER NOTIFICATIONS + IN-APP FALLBACK
+        // =====================================================================
+        function requestNotificationPermission() {
+            if (!('Notification' in window)) {
+                showToast('Browser notifications are unavailable here; in-app alerts are active.', 'info');
+                return;
+            }
+            if (Notification.permission === 'granted') {
+                showToast('Browser deadline notifications are already enabled!');
+                return;
+            }
+            Notification.requestPermission().then(perm => {
+                if (perm === 'granted') {
+                    showToast('Browser alerts enabled for your deadlines & tests!');
+                } else {
+                    showToast('Alerts will appear inside Study Corner.', 'info');
+                }
+            }).catch(() => {
+                showToast('Alerts will appear inside Study Corner.', 'info');
+            });
+        }
+
+        function sendExternalOrInAppAlert(title, body) {
+            showToast(`${title} — ${body}`, 'info');
+            try {
+                if ('Notification' in window && Notification.permission === 'granted') {
+                    new Notification(title, { body });
+                }
+            } catch (err) {
+                // Fallback toast already shown
+            }
+        }
+
+        function triggerTestAlertNow() {
+            const nextTest = appState.testReminders[0];
+            if (nextTest) {
+                const subj = getSubjectById(nextTest.subjectId);
+                sendExternalOrInAppAlert(
+                    `Remember: ${nextTest.title} (${subj.name})`,
+                    `${nextTest.note} • ${nextTest.date}`
+                );
+            } else {
+                sendExternalOrInAppAlert(
+                    'Study Corner Alert',
+                    'Check your upcoming tests, source links, and focus timer!'
+                );
+            }
+        }
+
+        // =====================================================================
+        // THEMES, MENU DRAWER, QUICK ADD & VIEW NAVIGATION
+        // =====================================================================
+        function applyTheme(themeId) {
+            const valid = THEMES.some(t => t.id === themeId) ? themeId : 'strawberry-matcha';
+            appState.theme = valid;
+            document.documentElement.setAttribute('data-theme', valid);
+            saveAppState();
+            renderThemeControls();
+        }
+
+        function renderThemeControls() {
+            const headerRow = document.getElementById('header-theme-pills');
+            const drawerRow = document.getElementById('drawer-theme-buttons');
+
+            if (headerRow) {
+                headerRow.innerHTML = THEMES.map(t => {
+                    const active = appState.theme === t.id;
+                    return `
+                        <button type="button" onclick="applyTheme('${t.id}')" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold flex items-center gap-1 shrink-0 transition ${active ? 'tab-pill-active' : 'sc-card text-cocoa'}">
+                            <span class="w-2 h-2 rounded-full border border-black/15" style="background:${t.dot}"></span>
+                            <span>${t.badge} ${escapeHtml(t.name)}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            if (drawerRow) {
+                drawerRow.innerHTML = THEMES.map(t => {
+                    const active = appState.theme === t.id;
+                    return `
+                        <button type="button" onclick="applyTheme('${t.id}')" class="w-full px-3.5 py-2 rounded-2xl text-xs font-extrabold flex items-center justify-between ${active ? 'tab-pill-active' : 'sc-subtle text-cocoa'}">
+                            <span>${t.badge} ${escapeHtml(t.name)}</span>
+                            <span>${active ? '✓' : ''}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+        }
+
+        function renderNavigationMenu() {
+            const drawerPages = document.getElementById('drawer-page-list');
+            if (drawerPages) {
+                drawerPages.innerHTML = PAGES.map(p => {
+                    const active = appState.activeView === p.id;
+                    return `
+                        <button type="button" onclick="switchView('${p.id}'); closeMobileDrawer();" class="w-full px-3.5 py-2.5 rounded-2xl text-xs font-extrabold flex items-center justify-between ${active ? 'tab-pill-active' : 'sc-subtle text-cocoa'}">
+                            <span>${p.icon} ${escapeHtml(p.label)}</span>
+                            <span class="text-xs opacity-80">›</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            ['summary', 'subjects', 'timer'].forEach(key => {
+                const btn = document.getElementById(`bnav-${key}`);
+                if (!btn) return;
+                if (appState.activeView === key) {
+                    btn.className = 'flex-1 py-2 px-1.5 rounded-full text-[11px] font-extrabold flex flex-col items-center justify-center gap-0.5 tab-pill-active';
+                } else {
+                    btn.className = 'flex-1 py-2 px-1.5 rounded-full text-[11px] font-extrabold flex flex-col items-center justify-center gap-0.5 text-cocoa';
+                }
+            });
+        }
+
+        function switchView(viewId) {
+            const target = PAGES.some(p => p.id === viewId) ? viewId : 'summary';
+            appState.activeView = target;
+            saveAppState();
+
+            document.querySelectorAll('.view-section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+            const activeSection = document.getElementById(`view-${target}`);
+            if (activeSection) activeSection.classList.remove('hidden');
+
+            renderNavigationMenu();
+            renderActiveView();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openMobileDrawer() {
+            const drawer = document.getElementById('mobile-drawer');
+            if (drawer) drawer.classList.remove('hidden');
+        }
+
+        function closeMobileDrawer() {
+            const drawer = document.getElementById('mobile-drawer');
+            if (drawer) drawer.classList.add('hidden');
+        }
+
+        function openQuickAddModal() {
+            const modal = document.getElementById('quick-add-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeQuickAddModal() {
+            const modal = document.getElementById('quick-add-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // =====================================================================
+        // 5-QUESTION STUDY ANIMAL & SETUP QUIZ MODAL
+        // =====================================================================
+        function openQuizModal() {
+            const modal = document.getElementById('quiz-modal');
+            if (!modal) return;
+            document.getElementById('q1-name-grade').value = appState.profile.nameGrade || '';
+            document.getElementById('q2-target-avg').value = appState.profile.targetAvg ?? 75;
+            document.getElementById('q3-weekly-hours').value = appState.profile.weeklyTargetHours ?? 12;
+            document.getElementById('q4-rhythm').value = ANIMALS[appState.profile.animal] ? appState.profile.animal : 'fox';
+            document.getElementById('q5-hurdle').value = appState.profile.hurdle || '';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeQuizModal() {
+            const modal = document.getElementById('quiz-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function saveQuizAnswers(event) {
+            event.preventDefault();
+            const nameGrade = document.getElementById('q1-name-grade').value.trim() || 'Learner • Grade 11';
+            const targetAvg = Math.max(0, Math.min(100, Number(document.getElementById('q2-target-avg').value) || 75));
+            const weeklyTargetHours = Math.max(1, Math.min(120, Number(document.getElementById('q3-weekly-hours').value) || 12));
+            const animalKey = document.getElementById('q4-rhythm').value;
+            const hurdle = document.getElementById('q5-hurdle').value.trim() || 'Staying steady with revision';
+
+            appState.profile = {
+                nameGrade,
+                targetAvg,
+                weeklyTargetHours,
+                animal: ANIMALS[animalKey] ? animalKey : 'fox',
+                hurdle
+            };
+            appState.quizCompleted = true;
+            saveAppState();
+            closeQuizModal();
+            renderAllViews();
+            const chosen = ANIMALS[appState.profile.animal];
+            showToast(`Saved! You are ${chosen.emoji} ${chosen.name} (${nameGrade}).`);
+        }
+
+        // =====================================================================
+        // SUBJECT SELECT POPULATION
+        // =====================================================================
+        function populateAllSubjectSelects() {
+            const selectIds = [
+                'flink-subject',
+                'fnote-subject',
+                'paper-subject',
+                'mtime-subject',
+                'todo-subject',
+                'vlink-subject',
+                'sched-subject',
+                'cal-subject',
+                'test-subject',
+                'timer-subject-select'
+            ];
+
+            selectIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const prev = el.value;
+                el.innerHTML = SUBJECTS.map(s => `<option value="${s.id}">${s.emoji} ${escapeHtml(s.name)}</option>`).join('');
+                if (id === 'flink-subject' || id === 'fnote-subject') {
+                    el.value = appState.selectedFolderSubject;
+                } else if (prev && SUBJECTS.some(s => s.id === prev)) {
+                    el.value = prev;
+                }
+            });
+
+            ['paper-filter-subject', 'todo-filter-subject', 'vlink-filter-subject'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const prev = el.value || 'ALL';
+                el.innerHTML = `<option value="ALL">All 7 Subjects</option>` + SUBJECTS.map(s => `<option value="${s.id}">${s.emoji} ${escapeHtml(s.name)}</option>`).join('');
+                el.value = prev;
+            });
+        }
+
+        // =====================================================================
+        // PAGE 1: LEARNER SUMMARY RENDERER (MOBILE ROUTINE & PROGRESS STYLE)
+        // =====================================================================
+        function setSummaryTimeframe(tf) {
+            if (!['week', 'month', 'year'].includes(tf)) return;
+            appState.summaryTimeframe = tf;
+            saveAppState();
+            renderSummaryView();
+        }
+
+        function bumpStudyStreak() {
+            appState.studyStreakDays = (Number(appState.studyStreakDays) || 0) + 1;
+            saveAppState();
+            renderSummaryView();
+            showToast(`Study streak: ${appState.studyStreakDays} days!`);
+        }
+
+        function renderSummaryView() {
+            const tf = appState.summaryTimeframe || 'week';
+            ['week', 'month', 'year'].forEach(mode => {
+                const btn = document.getElementById(`sf-${mode}`);
+                if (!btn) return;
+                btn.className = mode === tf
+                    ? 'px-3 py-1 rounded-full text-[11px] font-extrabold tab-pill-active'
+                    : 'px-3 py-1 rounded-full text-[11px] font-extrabold text-cocoaLight';
+            });
+
+            const animal = ANIMALS[appState.profile.animal] || ANIMALS.fox;
+            const chipEl = document.getElementById('header-animal-chip');
+            if (chipEl) chipEl.textContent = `${animal.emoji} ${animal.name} • ${appState.profile.nameGrade}`;
+
+            const greetingEl = document.getElementById('summary-greeting');
+            const subtitleEl = document.getElementById('summary-subtitle');
+            if (greetingEl) greetingEl.textContent = `Good morning, ${appState.profile.nameGrade}!`;
+            if (subtitleEl) subtitleEl.textContent = `Target ${appState.profile.targetAvg}% • Weekly goal ${appState.profile.weeklyTargetHours}h • 🔥 ${appState.studyStreakDays}d streak`;
+
+            const best = getBestSubjectByMarks();
+            const overallAvg = computeOverallAverage();
+            const totalWeeklyMins = Object.values(appState.studyMinutesBySubject).reduce((a, b) => a + (Number(b) || 0), 0);
+            const multiplier = tf === 'month' ? 4 : tf === 'year' ? 36 : 1;
+            const tfLabel = tf === 'month' ? 'Monthly' : tf === 'year' ? 'Yearly' : 'Weekly';
+            const scaledStudyMins = totalWeeklyMins * multiplier;
+            const scaledTargetMins = (Number(appState.profile.weeklyTargetHours) || 12) * 60 * multiplier;
+
+            const spotlightEl = document.getElementById('summary-spotlight-card');
+            if (spotlightEl) {
+                spotlightEl.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-3 py-0.5 rounded-full text-[10px] font-extrabold sc-card text-accentDeep">${animal.emoji} ${animal.name.toUpperCase()} ROUTINE</span>
+                        <span class="text-[11px] font-extrabold text-accentDeep">${overallAvg !== null ? `Avg ${overallAvg}%` : 'Ready'}</span>
+                    </div>
+                    <div class="space-y-1">
+                        <h2 class="font-display text-xl font-bold text-cocoa">
+                            ${best ? `${best.subject.emoji} Best Subject: ${escapeHtml(best.subject.name)} (${best.avgPct}%)` : 'Start Logging Tests & Study Time'}
+                        </h2>
+                        <p class="text-xs text-cocoaLight">
+                            ${tfLabel} focus time: <strong>${formatHoursMinutes(scaledStudyMins)}</strong> / <strong>${formatHoursMinutes(scaledTargetMins)}</strong>.
+                        </p>
+                    </div>
+                    <button type="button" onclick="switchView('timer')" class="sc-btn px-5 py-2.5 rounded-full text-xs font-extrabold inline-flex items-center gap-2">
+                        <span>Start Focus Session</span>
+                        <span>→</span>
+                    </button>
+                `;
+            }
+
+            const bestBoxEl = document.getElementById('summary-best-subject-box');
+            if (bestBoxEl) {
+                const scoreVal = best ? best.avgPct : (overallAvg ?? 0);
+                bestBoxEl.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-accentDeep">Best Subject by Marks</span>
+                            <p class="font-display text-lg font-bold text-cocoa mt-0.5">
+                                ${best ? `${best.subject.emoji} ${escapeHtml(best.subject.name)}` : 'No marks logged yet'}
+                            </p>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-display text-2xl font-bold text-accentDeep">${scoreVal}%</span>
+                            <span class="block text-[10px] font-semibold text-cocoaLight">${best ? `${best.count} entry` : 'Target ' + appState.profile.targetAvg + '%'}</span>
+                        </div>
+                    </div>
+                    <svg viewBox="0 0 280 42" class="w-full h-10 overflow-visible" aria-hidden="true">
+                        <line x1="6" y1="34" x2="274" y2="34" stroke="currentColor" class="text-cocoaLight/25" stroke-width="1.2"/>
+                        <polyline fill="none" stroke="currentColor" class="text-accentDeep" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="10,30 62,24 114,27 166,16 218,19 268,9"/>
+                        <circle cx="268" cy="9" r="4.5" fill="currentColor" class="text-accentDeep"/>
+                    </svg>
+                `;
+            }
+
+            const focusAnimalGridEl = document.getElementById('summary-focus-animal-grid');
+            if (focusAnimalGridEl) {
+                focusAnimalGridEl.innerHTML = `
+                    <div class="p-4 rounded-2xl sc-subtle flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-2xl flex items-center justify-center text-lg font-extrabold shrink-0" style="background:var(--step-badge-1)">⏳</span>
+                            <div>
+                                <p class="text-[10px] font-extrabold uppercase text-cocoaLight">${tfLabel} Focus Time vs Target</p>
+                                <p class="font-display text-lg font-bold text-cocoa">${formatHoursMinutes(scaledStudyMins)} <span class="text-xs font-sans font-semibold text-cocoaLight">/ ${formatHoursMinutes(scaledTargetMins)}</span></p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="switchView('time')" class="text-xs font-extrabold text-accentDeep">Time ›</button>
+                    </div>
+
+                    <div class="p-4 rounded-2xl sc-subtle flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-2xl flex items-center justify-center text-lg font-extrabold shrink-0" style="background:var(--step-badge-3)">${animal.emoji}</span>
+                            <div>
+                                <p class="text-[10px] font-extrabold uppercase text-cocoaLight">Your Study Animal</p>
+                                <p class="font-display text-lg font-bold text-cocoa">${escapeHtml(animal.name)}</p>
+                                <p class="text-[11px] text-cocoaLight">${escapeHtml(animal.tagline)}</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="openQuizModal()" class="text-xs font-extrabold text-accentDeep">Quiz ›</button>
+                    </div>
+                `;
+            }
+
+            const quizCardEl = document.getElementById('summary-quiz-card');
+            if (quizCardEl) {
+                quizCardEl.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-cocoaLight">5 Quiz Setup Answers</span>
+                        <button type="button" onclick="openQuizModal()" class="text-[11px] font-extrabold text-accentDeep">Edit</button>
+                    </div>
+                    <div class="space-y-1 text-xs text-cocoa">
+                        <p><strong class="text-cocoaLight">1. Learner:</strong> ${escapeHtml(appState.profile.nameGrade)}</p>
+                        <p><strong class="text-cocoaLight">2. Target Average:</strong> ${appState.profile.targetAvg}%</p>
+                        <p><strong class="text-cocoaLight">3. Weekly Goal:</strong> ${appState.profile.weeklyTargetHours} hours/week</p>
+                        <p><strong class="text-cocoaLight">4. Animal Rhythm:</strong> ${animal.emoji} ${escapeHtml(animal.name)}</p>
+                        <p><strong class="text-cocoaLight">5. Main Hurdle:</strong> ${escapeHtml(appState.profile.hurdle)}</p>
+                    </div>
+                `;
+            }
+
+            const stepsEl = document.getElementById('summary-numbered-steps');
+            if (stepsEl) {
+                const badgeVars = ['var(--step-badge-1)', 'var(--step-badge-2)', 'var(--step-badge-3)', 'var(--step-badge-4)'];
+                const openTodos = appState.todos.filter(t => !t.done).slice(0, 4);
+                stepsEl.innerHTML = openTodos.length
+                    ? openTodos.map((t, idx) => {
+                        const subj = getSubjectById(t.subjectId);
+                        return `
+                            <div class="p-3.5 rounded-2xl sc-subtle flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold text-cocoa shrink-0" style="background:${badgeVars[idx % badgeVars.length]}">${idx + 1}</span>
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-extrabold text-cocoa truncate">${escapeHtml(t.title)}</p>
+                                        <p class="text-[11px] text-cocoaLight">${subj.emoji} ${escapeHtml(subj.name)}${t.dueDate ? ` • ${escapeHtml(t.dueDate)}` : ''}</p>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="toggleTodoDone('${t.id}')" class="w-7 h-7 rounded-full sc-card flex items-center justify-center text-xs font-extrabold text-accentDeep shrink-0">✓</button>
+                            </div>
+                        `;
+                    }).join('')
+                    : `<p class="text-xs text-cocoaLight">No open tasks right now. Tap + Add Study Item to add one.</p>`;
+            }
+
+            const testsCardsEl = document.getElementById('summary-tests-cards');
+            if (testsCardsEl) {
+                testsCardsEl.innerHTML = appState.testReminders.slice(0, 2).map(tr => {
+                    const subj = getSubjectById(tr.subjectId);
+                    return `
+                        <div class="p-3.5 rounded-2xl sc-subtle space-y-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-extrabold text-accentDeep">${subj.emoji} ${escapeHtml(subj.name)}</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-accentSoft text-accentDeep">${escapeHtml(tr.date)}</span>
+                            </div>
+                            <p class="text-xs font-extrabold text-cocoa">${escapeHtml(tr.title)}</p>
+                            <p class="text-[11px] text-cocoaLight">${escapeHtml(tr.note)}</p>
+                        </div>
+                    `;
+                }).join('') || `<p class="text-xs text-cocoaLight">No test reminders yet.</p>`;
+            }
+
+            const menuListEl = document.getElementById('summary-menu-list');
+            if (menuListEl) {
+                menuListEl.innerHTML = PAGES.map(p => `
+                    <button type="button" onclick="switchView('${p.id}')" class="w-full p-3.5 rounded-2xl sc-subtle flex items-center justify-between gap-3 text-left hover:bg-accentSoft/40 transition">
+                        <div>
+                            <p class="text-xs font-extrabold text-cocoa">${p.icon} ${escapeHtml(p.label)}</p>
+                            <p class="text-[11px] text-cocoaLight">${escapeHtml(p.desc)}</p>
+                        </div>
+                        <span class="text-sm font-extrabold text-accentDeep">›</span>
+                    </button>
+                `).join('');
+            }
+        }
+
+        // =====================================================================
+        // PAGE 2: FOLDERS — SOURCE LINKS & TOPIC NOTES
+        // =====================================================================
+        function setFolderFilter(mode) {
+            if (!['all', 'links', 'notes'].includes(mode)) return;
+            appState.folderFilter = mode;
+            saveAppState();
+            renderFolderContents();
+        }
+
+        function addFolderSourceLink(event) {
+            event.preventDefault();
+            const subjectId = document.getElementById('flink-subject').value;
+            const topic = document.getElementById('flink-topic').value.trim();
+            const title = document.getElementById('flink-title').value.trim();
+            const url = sanitizeUrl(document.getElementById('flink-url').value);
+            const note = document.getElementById('flink-note').value.trim();
+            if (!topic || !title) return;
+
+            appState.folderLinks.unshift({
+                id: `fl-${Date.now()}`,
+                subjectId,
+                topic,
+                title,
+                url,
+                note
+            });
+            appState.selectedFolderSubject = subjectId;
+            saveAppState();
+            event.target.reset();
+            document.getElementById('flink-subject').value = subjectId;
+            renderFolderContents();
+            showToast('Source link saved in folder!');
+        }
+
+        function deleteFolderLink(id) {
+            appState.folderLinks = appState.folderLinks.filter(item => item.id !== id);
+            saveAppState();
+            renderFolderContents();
+        }
+
+        function copyTextToClipboard(text) {
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => showToast('Link copied!'));
+                    return;
+                }
+            } catch (e) {}
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Link copied!');
+            } catch (e) {
+                showToast('Copy link directly from the URL.');
+            }
+            ta.remove();
+        }
+
+        function addFolderTopicNote(event) {
+            event.preventDefault();
+            const subjectId = document.getElementById('fnote-subject').value;
+            const topic = document.getElementById('fnote-topic').value.trim();
+            const title = document.getElementById('fnote-title').value.trim();
+            const category = document.getElementById('fnote-category').value;
+            const body = document.getElementById('fnote-body').value.trim();
+            if (!topic || !title || !body) return;
+
+            appState.folderNotes.unshift({
+                id: `fn-${Date.now()}`,
+                subjectId,
+                topic,
+                title,
+                category,
+                body
+            });
+            appState.selectedFolderSubject = subjectId;
+            saveAppState();
+            event.target.reset();
+            document.getElementById('fnote-subject').value = subjectId;
+            renderFolderContents();
+            showToast('Topic note saved in folder!');
+        }
+
+        function deleteFolderNote(id) {
+            appState.folderNotes = appState.folderNotes.filter(item => item.id !== id);
+            saveAppState();
+            renderFolderContents();
+        }
+
+        function renderFolderContents() {
+            const tabsEl = document.getElementById('folder-subject-tabs');
+            if (tabsEl) {
+                tabsEl.innerHTML = SUBJECTS.map(subj => {
+                    const active = appState.selectedFolderSubject === subj.id;
+                    return `
+                        <button type="button" onclick="appState.selectedFolderSubject='${subj.id}'; saveAppState(); populateAllSubjectSelects(); renderFolderContents();" class="px-3 py-1.5 rounded-full text-[11px] font-extrabold transition ${active ? 'tab-pill-active' : 'sc-subtle text-cocoa'}">
+                            ${subj.emoji} ${escapeHtml(subj.name)}
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const activeSubj = getSubjectById(appState.selectedFolderSubject);
+            const linksForSubj = appState.folderLinks.filter(l => l.subjectId === activeSubj.id);
+            const notesForSubj = appState.folderNotes.filter(n => n.subjectId === activeSubj.id);
+
+            const bannerEl = document.getElementById('folder-active-banner');
+            if (bannerEl) {
+                bannerEl.innerHTML = `
+                    <div>
+                        <p class="font-display text-lg font-bold text-cocoa">${activeSubj.emoji} ${escapeHtml(activeSubj.name)}</p>
+                        <p class="text-[11px] text-cocoaLight">${linksForSubj.length} source links • ${notesForSubj.length} topic notes</p>
+                    </div>
+                    <button type="button" onclick="switchView('papers')" class="px-3 py-1.5 rounded-full sc-card text-[11px] font-extrabold text-accentDeep">Marks ›</button>
+                `;
+            }
+
+            ['all', 'links', 'notes'].forEach(mode => {
+                const btn = document.getElementById(`ffilt-${mode}`);
+                if (!btn) return;
+                btn.className = appState.folderFilter === mode
+                    ? 'flex-1 py-1.5 rounded-full text-[11px] font-extrabold tab-pill-active'
+                    : 'flex-1 py-1.5 rounded-full text-[11px] font-extrabold text-cocoaLight';
+            });
+
+            const query = (document.getElementById('folder-topic-search')?.value || '').trim().toLowerCase();
+            const matchesQuery = item => {
+                if (!query) return true;
+                return [item.topic, item.title, item.note, item.body, item.category]
+                    .some(field => String(field || '').toLowerCase().includes(query));
+            };
+
+            const filteredLinks = linksForSubj.filter(matchesQuery);
+            const filteredNotes = notesForSubj.filter(matchesQuery);
+
+            const container = document.getElementById('folder-items-container');
+            if (!container) return;
+
+            let html = '';
+            if (appState.folderFilter === 'all' || appState.folderFilter === 'links') {
+                html += `
+                    <div class="space-y-2.5">
+                        <h3 class="font-display text-base font-bold text-cocoa">🔗 Source Material Links (${filteredLinks.length})</h3>
+                        ${filteredLinks.length ? filteredLinks.map(l => `
+                            <div class="p-4 rounded-2xl sc-subtle space-y-2">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-accentSoft text-accentDeep">Topic: ${escapeHtml(l.topic)}</span>
+                                <p class="text-xs font-extrabold text-cocoa">${escapeHtml(l.title)}</p>
+                                <p class="text-[11px] text-cocoaLight break-all">${escapeHtml(l.url)}</p>
+                                ${l.note ? `<p class="text-[11px] text-cocoaLight italic">${escapeHtml(l.note)}</p>` : ''}
+                                <div class="flex items-center gap-2 pt-1">
+                                    <a href="${escapeHtml(sanitizeUrl(l.url))}" target="_blank" rel="noopener noreferrer" class="sc-btn px-3 py-1.5 rounded-full text-[11px] font-extrabold">Open Link ↗</a>
+                                    <button type="button" onclick="copyTextToClipboard('${escapeHtml(sanitizeUrl(l.url))}')" class="px-3 py-1.5 rounded-full sc-card text-[11px] font-bold text-cocoa">Copy</button>
+                                    <button type="button" onclick="deleteFolderLink('${l.id}')" class="px-3 py-1.5 rounded-full sc-card text-[11px] font-bold text-accentDeep">Delete</button>
+                                </div>
+                            </div>
+                        `).join('') : `<p class="text-xs text-cocoaLight p-3 rounded-2xl sc-subtle">No source links in this folder yet.</p>`}
+                    </div>
+                `;
+            }
+
+            if (appState.folderFilter === 'all' || appState.folderFilter === 'notes') {
+                html += `
+                    <div class="space-y-2.5">
+                        <h3 class="font-display text-base font-bold text-cocoa">📄 Topic Notes & Files (${filteredNotes.length})</h3>
+                        ${filteredNotes.length ? filteredNotes.map(n => `
+                            <div class="p-4 rounded-2xl sc-subtle space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-accentSoft text-accentDeep">Topic: ${escapeHtml(n.topic)}</span>
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold sc-card text-cocoaLight">${escapeHtml(n.category)}</span>
+                                    </div>
+                                    <button type="button" onclick="deleteFolderNote('${n.id}')" class="text-[11px] font-bold text-accentDeep">Delete</button>
+                                </div>
+                                <p class="text-xs font-extrabold text-cocoa">${escapeHtml(n.title)}</p>
+                                <p class="text-xs text-cocoa whitespace-pre-line leading-relaxed">${escapeHtml(n.body)}</p>
+                            </div>
+                        `).join('') : `<p class="text-xs text-cocoaLight p-3 rounded-2xl sc-subtle">No topic notes in this folder yet.</p>`}
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        // =====================================================================
+        // PAGE 3: PAST PAPERS — TEST (TOPIC REVISION) VS EXAM & AVERAGES
+        // =====================================================================
+        function setPaperKindFilter(kind) {
+            if (!['All', 'Test', 'Exam'].includes(kind)) return;
+            appState.paperKindFilter = kind;
+            saveAppState();
+            renderPastPapersView();
+        }
+
+        function togglePaperTopicHint() {
+            const kind = document.getElementById('paper-kind')?.value;
+            const topicInput = document.getElementById('paper-topic');
+            if (topicInput) {
+                topicInput.placeholder = kind === 'Test'
+                    ? 'Topic being revised (e.g. Momentum)'
+                    : 'Optional focus topic or Paper 1 / 2';
+            }
+        }
+
+        function addPastPaperEntry(event) {
+            event.preventDefault();
+            const subjectId = document.getElementById('paper-subject').value;
+            const kind = document.getElementById('paper-kind').value === 'Exam' ? 'Exam' : 'Test';
+            const title = document.getElementById('paper-title').value.trim();
+            const topic = document.getElementById('paper-topic').value.trim() || (kind === 'Test' ? 'Topic Revision' : 'Full Exam');
+            const got = Number(document.getElementById('paper-got').value);
+            const total = Number(document.getElementById('paper-total').value);
+
+            if (!title || !Number.isFinite(got) || !Number.isFinite(total) || total <= 0 || got < 0) {
+                showToast('Please enter valid marks and a total greater than 0.', 'warn');
+                return;
+            }
+
+            appState.papers.unshift({
+                id: `pp-${Date.now()}`,
+                subjectId,
+                kind,
+                title,
+                topic,
+                got,
+                total
+            });
+            saveAppState();
+            event.target.reset();
+            document.getElementById('paper-subject').value = subjectId;
+            document.getElementById('paper-kind').value = kind;
+            renderAllViews();
+            showToast(`Added ${kind} mark (${Math.round((got / total) * 1000) / 10}%)!`);
+        }
+
+        function deletePastPaperEntry(id) {
+            appState.papers = appState.papers.filter(p => p.id !== id);
+            saveAppState();
+            renderAllViews();
+        }
+
+        function renderPastPapersView() {
+            ['All', 'Test', 'Exam'].forEach(k => {
+                const btn = document.getElementById(`pfilt-${k}`);
+                if (!btn) return;
+                btn.className = appState.paperKindFilter === k
+                    ? 'px-3 py-1 rounded-full text-[11px] font-extrabold tab-pill-active'
+                    : 'px-3 py-1 rounded-full text-[11px] font-extrabold text-cocoaLight';
+            });
+
+            const overallBox = document.getElementById('papers-overall-avg-box');
+            const overall = computeOverallAverage();
+            if (overallBox) {
+                overallBox.innerHTML = `<span class="text-[10px] font-bold text-cocoaLight block">Overall Avg</span><strong class="font-display text-lg font-bold text-cocoa">${overall !== null ? `${overall}%` : '—'}</strong>`;
+            }
+
+            const avgGrid = document.getElementById('papers-subject-averages');
+            if (avgGrid) {
+                avgGrid.innerHTML = SUBJECTS.map(subj => {
+                    const st = computeSubjectStats(subj.id);
+                    return `
+                        <div class="p-3 rounded-2xl sc-subtle flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-cocoa">${subj.emoji} ${escapeHtml(subj.name)} <span class="text-[10px] font-semibold text-cocoaLight">(${st.count})</span></span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-accentSoft text-accentDeep">${st.avgPct !== null ? `${st.avgPct}%` : '—'}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const subjFilter = document.getElementById('paper-filter-subject')?.value || 'ALL';
+            const listEl = document.getElementById('papers-entries-list');
+            if (!listEl) return;
+
+            const filtered = appState.papers.filter(p => {
+                if (appState.paperKindFilter !== 'All' && p.kind !== appState.paperKindFilter) return false;
+                if (subjFilter !== 'ALL' && p.subjectId !== subjFilter) return false;
+                return true;
+            });
+
+            listEl.innerHTML = filtered.length ? filtered.map(p => {
+                const subj = getSubjectById(p.subjectId);
+                const pct = Number(p.total) > 0 ? Math.round(((Number(p.got) / Number(p.total)) * 100) * 10) / 10 : 0;
+                return `
+                    <div class="p-3.5 rounded-2xl sc-subtle flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="text-[11px] font-extrabold text-cocoa">${subj.emoji} ${escapeHtml(subj.name)}</span>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-accentSoft text-accentDeep">${escapeHtml(p.kind)}</span>
+                            </div>
+                            <p class="text-xs font-extrabold text-cocoa truncate mt-0.5">${escapeHtml(p.title)}</p>
+                            <p class="text-[11px] text-cocoaLight truncate">Topic: ${escapeHtml(p.topic)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <div class="text-right">
+                                <strong class="font-display text-base font-bold text-cocoa">${pct}%</strong>
+                                <span class="block text-[10px] text-cocoaLight">${p.got}/${p.total}</span>
+                            </div>
+                            <button type="button" onclick="deletePastPaperEntry('${p.id}')" class="px-2.5 py-1 rounded-full sc-card text-[11px] font-bold text-accentDeep">✕</button>
+                        </div>
+                    </div>
+                `;
+            }).join('') : `<p class="text-xs text-cocoaLight p-3 rounded-2xl sc-subtle">No test or exam marks match this filter yet.</p>`;
+        }
+
+        // =====================================================================
+        // PAGE 4: STUDY TIME TRACKER
+        // =====================================================================
+        function addManualStudyMinutes(event) {
+            event.preventDefault();
+            const subjectId = document.getElementById('mtime-subject').value;
+            const mins = Math.max(1, Math.min(1440, Math.round(Number(document.getElementById('mtime-minutes').value) || 0)));
+            appState.studyMinutesBySubject[subjectId] = (Number(appState.studyMinutesBySubject[subjectId]) || 0) + mins;
+            saveAppState();
+            renderAllViews();
+            showToast(`Added ${mins}m to ${getSubjectById(subjectId).name}!`);
+        }
+
+        function quickBumpSubjectMinutes(subjectId, mins) {
+            appState.studyMinutesBySubject[subjectId] = Math.max(0, (Number(appState.studyMinutesBySubject[subjectId]) || 0) + mins);
+            saveAppState();
+            renderAllViews();
+        }
+
+        function renderStudyTimeView() {
+            const totalMins = Object.values(appState.studyMinutesBySubject).reduce((a, b) => a + (Number(b) || 0), 0);
+            const pill = document.getElementById('study-time-total-pill');
+            if (pill) pill.textContent = formatHoursMinutes(totalMins);
+
+            const listEl = document.getElementById('study-time-subjects-list');
+            if (!listEl) return;
+
+            const maxMins = Math.max(60, ...Object.values(appState.studyMinutesBySubject).map(v => Number(v) || 0));
+            listEl.innerHTML = SUBJECTS.map(subj => {
+                const mins = Number(appState.studyMinutesBySubject[subj.id]) || 0;
+                const pct = Math.min(100, Math.round((mins / maxMins) * 100));
+                return `
+                    <div class="p-3.5 rounded-2xl sc-subtle space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-cocoa">${subj.emoji} ${escapeHtml(subj.name)}</span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xs font-extrabold text-accentDeep">${formatHoursMinutes(mins)}</span>
+                                <button type="button" onclick="quickBumpSubjectMinutes('${subj.id}', 15)" class="px-2 py-0.5 rounded-full sc-card text-[10px] font-bold text-cocoa">+15m</button>
+                                <button type="button" onclick="quickBumpSubjectMinutes('${subj.id}', 30)" class="px-2 py-0.5 rounded-full sc-card text-[10px] font-bold text-cocoa">+30m</button>
+                            </div>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-black/10 overflow-hidden">
+                            <div class="h-full rounded-full sc-btn" style="width:${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =====================================================================
+        // PAGE 5: TO-DO LIST
+        // =====================================================================
+        function addTodoTask(event) {
+            event.preventDefault();
+            const subjectId = document.getElementById('todo-subject').value;
+            const title = document.getElementById('todo-title').value.trim();
+            const dueDate = document.getElementById('todo-due').value || '';
+            if (!title) return;
+
+            appState.todos.unshift({
+                id: `td-${Date.now()}`,
+                subjectId,
+                title,
+                dueDate,
+                done: false
+            });
+            saveAppState();
+            event.target.reset();
+            document.getElementById('todo-subject').value = subjectId;
+            renderAllViews();
+            showToast('Task added!');
+        }
+
+        function toggleTodoDone(id) {
+            const item = appState.todos.find(t => t.id === id);
+            if (!item) return;
+            item.done = !item.done;
+            saveAppState();
+            renderAllViews();
+        }
+
+        function deleteTodoTask(id) {
+            appState.todos = appState.todos.filter(t => t.id !== id);
+            saveAppState();
+            renderAllViews();
+        }
+
+        function renderTodosView() {
+            const filterSubj = document.getElementById('todo-filter-subject')?.value || 'ALL';
+            const container = document.getElementById('todos-list-container');
+            if (!container) return;
+
+            const items = appState.todos.filter(t => filterSubj === 'ALL' || t.subjectId === filterSubj);
+            container.innerHTML = items.length ? items.map(t => {
+                const subj = getSubjectById(t.subjectId);
+                return `
+                    <div class="p-3.5 rounded-2xl sc-subtle flex items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <button type="button" onclick="toggleTodoDone('${t.id}')" class="w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-extrabold shrink-0 ${t.done ? 'sc-btn' : 'sc-card text-cocoa'}">${t.done ? '✓' : ''}</button>
+                            <div class="min-w-0">
+                                <p class="text-xs font-extrabold text-cocoa ${t.done ? 'line-through opacity-60' : ''}">${escapeHtml(t.title)}</p>
+                                <p class="text-[11px] text-cocoaLight">${subj.emoji} ${escapeHtml(subj.name)}${t.dueDate ? ` • ${escapeHtml(t.dueDate)}` : ''}</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="deleteTodoTask('${t.id}')" class="px-2.5 py-1 rounded-full sc-card text-[11px] font-bold text-accentDeep shrink-0">✕</button>
+                    </div>
+                `;
+            }).join('') : `<p class="text-xs text-cocoaLight p-3 rounded-2xl sc-subtle">No tasks for this filter yet.</p>`;
+        }
+
+        // =====================================================================
+        // PAGE 6: TOPIC LINK VAULT
+        // =====================================================================
+        function addVaultLink(event) {
+            event.preventDefault();
+            const subjectId = document.getElementById('vlink-subject').value;
+            const topic = document.getElementById('vlink-topic').value.trim();
+            const title = document.getElementById('vlink-title').value.trim();
+            const url = sanitizeUrl(document.getElementById('vlink-url').value);
+            if (!topic || !title) return;
+
+            appState.vaultLinks.unshift({
+                id: `vl-${Date.now()}`,
+                subjectId,
+                topic,
+                title,
+                url
+            });
+            saveAppState();
+            event.target.reset();
+            document.getElementById('vlink-subject').value = subjectId;
+            renderLinksVaultView();
+            showToast('Link saved to vault!');
+        }
+
+        function deleteVaultLink(id) {
+            appState.vaultLinks = appState.vaultLinks.filter(l => l.id !== id);
+            saveAppState();
+            renderLinksVaultView();
+        }
+
+        function renderLinksVaultView() {
+            const filterSubj = document.getElementById('vlink-filter-subject')?.value || 'ALL';
+            const query = (document.getElementById('vlink-search')?.value || '').trim().toLowerCase();
+            const listEl = document.getElementById('vault-links-list');
+            if (!listEl) return;
+
+            const filtered = appState.vaultLinks.filter(l => {
+                if (filterSubj !== 'ALL' && l.subjectId !== filterSubj) return false;
+                if (query) {
+                    const hay = `${l.topic} ${l.title} ${l.url}`.toLowerCase();
+                    if (!hay.includes(query)) return false;
+                }
+                return true;
+            });
+
+            listEl.innerHTML = filtered.length ? filtered.map(l => {
+                const subj = getSubjectById(l.subjectId);
+                return `
+                    <div class="p-3.5 rounded-2xl sc-subtle space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-extrabold text-cocoa">${subj.emoji} ${escapeHtml(subj.name)}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-accentSoft text-accentDeep">${escapeHtml(l.topic)}</span>
+                        </div>
+                        <p class="text-xs font-extrabold text-cocoa">${escapeHtml(l.title)}</p>
+                        <p class="text-[11px] text-cocoaLight break-all">${escapeHtml(l.url)}</p>
+                        <div class="flex items-center gap-2 pt-0.5">
+                            <a href="${escapeHtml(sanitizeUrl(l.url))}" target="_blank" rel="noopener noreferrer" class="sc-btn px-3 py-1 rounded-full text-[11px] font-extrabold">Open ↗</a>
+                            <button type="button" onclick="copyTextToClipboard('${escapeHtml(sanitizeUrl(l.url))}')" class="px-2.5 py-1 rounded-full sc-card text-[11px] font-bold text-cocoa">Copy</button>
+                            <button type="button" onclick="deleteVaultLink('${l.id}')" class="px-2.5 py-1 rounded-full sc-card text-[11px] font-bold text-accentDeep">Delete</button>
+                        </div>
+                    </div>
+                `;
+            }).join('') : `<p class="text-xs text-cocoaLight p-3 rounded-2xl sc-subtle">No links match your filter.</p>`;
+        }
+
+        // =====================================================================
+        // PAGE 7: MON–FRI SCHOOL TIMETABLE GRID
+        // =====================================================================
+        function setScheduleMode(mode) {
+            if (!['week', 'day'].includes(mode)) return;
+            appState.scheduleMode = mode;
+            saveAppState();
+            renderScheduleView();
+        }
+
+        function selectScheduleDay(day) {
+            appState.selectedScheduleDay = day;
+            saveAppState();
+            renderScheduleView();
+        }
+
+        function prefillScheduleSlot(day, time) {
+            document.getElementById('sched-day').value = day;
+            document.getElementById('sched-time').value = time;
+            document.getElementById('sched-time').focus();
+        }
+
+        function addScheduleSlot(event) {
+            event.preventDefault();
+            const day = document.getElementById('sched-day').value;
+            const time = document.getElementById('sched-time').value.trim();
+            const subjectId = document.getElementById('sched-subject').value;
+            const room = document.getElementById('sched-room').value.trim();
+            if (!time) return;
+
+            appState.scheduleSlots.push({
+                id: `sc-${Date.now()}`,
+                day,
+                time,
+                subjectId,
+                room
+            });
+            saveAppState();
+            event.target.reset();
+            document.getElementById('sched-day').value = day;
+            document.getElementById('sched-subject').value = subjectId;
+            renderAllViews();
+            showToast(`Added ${day} slot!`);
+        }
+
+        function deleteScheduleSlot(id) {
+            appState.scheduleSlots = appState.scheduleSlots.filter(s => s.id !== id);
+            saveAppState();
+            renderAllViews();
+        }
+
+        function renderScheduleView() {
+            const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+            const wBtn = document.getElementById('sched-mode-week');
+            const dBtn = document.getElementById('sched-mode-day');
+            if (wBtn) wBtn.className = appState.scheduleMode === 'week' ? 'px-3 py-1 rounded-full text-[11px] font-extrabold tab-pill-active' : 'px-3 py-1 rounded-full text-[11px] font-extrabold text-cocoaLight';
+            if (dBtn) dBtn.className = appState.scheduleMode === 'day' ? 'px-3 py-1 rounded-full text-[11px] font-extrabold tab-pill-active' : 'px-3 py-1 rounded-full text-[11px] font-extrabold text-cocoaLight';
+
+            const dayPicker = document.getElementById('schedule-day-picker');
+            const gridEl = document.getElementById('schedule-grid-container');
+            if (!gridEl) return;
+
+            if (appState.scheduleMode === 'day') {
+                if (dayPicker) {
+                    dayPicker.classList.remove('hidden');
+                    dayPicker.classList.add('flex');
+                    dayPicker.innerHTML = days.map(d => `
+                        <button type="button" onclick="selectScheduleDay('${d}')" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${appState.selectedScheduleDay === d ? 'tab-pill-active' : 'sc-subtle text-cocoa'}">${d.slice(0, 3)}</button>
+                    `).join('');
+                }
+                const daySlots = appState.scheduleSlots.filter(s => s.day === appState.selectedScheduleDay);
+                gridEl.innerHTML = `
+                    <div class="space-y-2">
+                        <p class="text-xs font-extrabold text-cocoa">${escapeHtml(appState.selectedScheduleDay)}</p>
+                        ${daySlots.length ? daySlots.map(s => {
+                            const subj = getSubjectById(s.subjectId);
+                            return `
+                                <div class="p-3 rounded-2xl sc-subtle flex items-center justify-between gap-2">
+                                    <div>
+                                        <span class="text-[11px] font-extrabold text-accentDeep">${escapeHtml(s.time)}</span>
+                                        <p class="text-xs font-extrabold text-cocoa">${subj.emoji} ${escapeHtml(subj.name)}</p>
+                                        ${s.room ? `<p class="text-[11px] text-cocoaLight">${escapeHtml(s.room)}</p>` : ''}
+                                    </div>
+                                    <button type="button" onclick="deleteScheduleSlot('${s.id}')" class="px-2.5 py-1 rounded-full sc-card text-[11px] font-bold text-accentDeep">✕</button>
+                                </div>
+                            `;
+                        }).join('') : `<p class="text-xs text-cocoaLight p-3 rounded-2xl sc-subtle">No classes on ${escapeHtml(appState.selectedScheduleDay)} yet.</p>`}
+                    </div>
+                `;
+                return;
+            }
+
+            if (dayPicker) {
+                dayPicker.classList.add('hidden');
+                dayPicker.classList.remove('flex');
+            }
+
+            const times = Array.from(new Set(appState.scheduleSlots.map(s => s.time)));
+            if (!times.length) times.push('08:00 - 09:00', '09:00 - 10:00');
+
+            gridEl.innerHTML = `
+                <table class="w-full min-w-[540px] border-collapse text-left text-[11px]">
+                    <thead>
+                        <tr>
+                            <th class="p-2 font-extrabold text-cocoaLight border-b border-[var(--border-soft)]">Time</th>
+                            ${days.map(d => `<th class="p-2 font-extrabold text-cocoa border-b border-[var(--border-soft)]">${d.slice(0, 3)}</th>`).join('')}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${times.map(t => `
+                            <tr>
+                                <td class="p-2 font-bold text-cocoaLight border-b border-[var(--border-soft)] whitespace-nowrap">${escapeHtml(t)}</td>
+                                ${days.map(d => {
+                                    const matches = appState.scheduleSlots.filter(s => s.day === d && s.time === t);
+                                    if (!matches.length) {
+                                        return `<td class="p-1.5 border-b border-[var(--border-soft)]"><button type="button" onclick="prefillScheduleSlot('${d}', '${escapeHtml(t)}')" class="w-full py-2 rounded-xl sc-subtle text-[10px] font-bold text-cocoaLight">+ Add</button></td>`;
+                                    }
+                                    return `
+                                        <td class="p-1.5 border-b border-[var(--border-soft)] align-top space-y-1">
+                                            ${matches.map(s => {
+                                                const subj = getSubjectById(s.subjectId);
+                                                return `
+                                                    <div class="p-2 rounded-xl sc-subtle space-y-0.5">
+                                                        <div class="flex items-center justify-between gap-1">
+                                                            <span class="font-extrabold text-cocoa truncate">${subj.emoji} ${escapeHtml(subj.name)}</span>
+                                                            <button type="button" onclick="deleteScheduleSlot('${s.id}')" class="text-[10px] font-bold text-accentDeep" aria-label="Remove slot">✕</button>
+                                                        </div>
+                                                        ${s.room ? `<p class="text-[10px] text-cocoaLight truncate">${escapeHtml(s.room)}</p>` : ''}
+                                                    </div>
+                                                `;
+                                            }).join('')}
+                                        </td>
+                                    `;
+                                }).join('')}
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // =====================================================================
+        // PAGE 8: STUDY CALENDAR & EXTERNAL ALERTS
+        // =====================================================================
+        function shiftCalendarMonth(delta) {
+            appState.calendarMonthOffset = (Number(appState.calendarMonthOffset) || 0) + delta;
+            saveAppState();
+            renderCalendarView();
+        }
+
+        function selectCalendarDate(iso) {
+            appState.selectedCalendarDate = iso;
+            const input = document.getElementById('cal-date');
+            if (input) input.value = iso;
+            saveAppState();
+            renderCalendarView();
+        }
+
+        function addCalendarEvent(event) {
+            event.preventDefault();
+            const date = document.getElementById('cal-date').value || getTodayIsoDate();
+            const subjectId = document.getElementById('cal-subject').value;
+            const title = document.getElementById('cal-title').value.trim();
+            if (!title) return;
+
+            appState.calendarEvents.push({
+                id: `ce-${Date.now()}`,
+                date,
+                subjectId,
+                title
+            });
+            appState.selectedCalendarDate = date;
+            saveAppState();
+            event.target.reset();
+            document.getElementById('cal-date').value = date;
+            document.getElementById('cal-subject').value = subjectId;
+            renderCalendarView();
+            const subj = getSubjectById(subjectId);
+            sendExternalOrInAppAlert(`Calendar: ${subj.name}`, `${title} (${date})`);
+        }
+
+        function deleteCalendarEvent(id) {
+            appState.calendarEvents = appState.calendarEvents.filter(e => e.id !== id);
+            saveAppState();
+            renderCalendarView();
+        }
+
+        function renderCalendarView() {
+            const base = new Date();
+            const viewDate = new Date(base.getFullYear(), base.getMonth() + (Number(appState.calendarMonthOffset) || 0), 1);
+            const year = viewDate.getFullYear();
+            const month = viewDate.getMonth();
+
+            const labelEl = document.getElementById('calendar-month-label');
+            if (labelEl) {
+                labelEl.textContent = viewDate.toLocaleDateString('en-ZA', { month: 'long', year: 'numeric' });
+            }
+
+            const dateInput = document.getElementById('cal-date');
+            if (dateInput && !dateInput.value) dateInput.value = appState.selectedCalendarDate || getTodayIsoDate();
+
+            const firstWeekday = (viewDate.getDay() + 6) % 7;
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const gridEl = document.getElementById('calendar-days-grid');
+
+            if (gridEl) {
+                const cells = [];
+                for (let i = 0; i < firstWeekday; i++) {
+                    cells.push(`<div class="h-10 rounded-xl opacity-25"></div>`);
+                }
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                    const count = appState.calendarEvents.filter(e => e.date === iso).length;
+                    const isSelected = appState.selectedCalendarDate === iso;
+                    cells.push(`
+                        <button type="button" onclick="selectCalendarDate('${iso}')" class="h-10 rounded-xl flex flex-col items-center justify-center text-[11px] font-extrabold transition ${isSelected ? 'tab-pill-active' : 'sc-card text-cocoa'}">
+                            <span>${day}</span>
+                            ${count ? `<span class="text-[9px] leading-none">•</span>` : ''}
+                        </button>
+                    `);
+                }
+                gridEl.innerHTML = cells.join('');
+            }
+
+            const selDate = appState.selectedCalendarDate || getTodayIsoDate();
+            const headingEl = document.getElementById('calendar-selected-heading');
+            const dayListEl = document.getElementById('calendar-day-events');
+            if (headingEl) headingEl.textContent = `Events on ${selDate}`;
+
+            if (dayListEl) {
+                const evs = appState.calendarEvents.filter(e => e.date === selDate);
+                dayListEl.innerHTML = evs.length ? evs.map(e => {
+                    const subj = getSubjectById(e.subjectId);
+                    return `
+                        <div class="p-3 rounded-2xl sc-card flex items-center justify-between gap-2">
+                            <div>
+                                <p class="text-xs font-extrabold text-cocoa">${subj.emoji} ${escapeHtml(subj.name)}</p>
+                                <p class="text-[11px] text-cocoaLight">${escapeHtml(e.title)}</p>
+                            </div>
+                            <button type="button" onclick="deleteCalendarEvent('${e.id}')" class="text-xs font-bold text-accentDeep">✕</button>
+                        </div>
+                    `;
+                }).join('') : `<p class="text-xs text-cocoaLight">No events on ${escapeHtml(selDate)} yet.</p>`;
+            }
+        }
+
+        // =====================================================================
+        // PAGE 9: REMEMBER FOR TESTS
+        // =====================================================================
+        function addTestReminder(event) {
+            event.preventDefault();
+            const subjectId = document.getElementById('test-subject').value;
+            const title = document.getElementById('test-title').value.trim();
+            const date = document.getElementById('test-date').value || getTodayIsoDate();
+            const note = document.getElementById('test-note').value.trim();
+            if (!title || !note) return;
+
+            appState.testReminders.unshift({
+                id: `tr-${Date.now()}`,
+                subjectId,
+                title,
+                date,
+                note,
+                checklist: [{ text: 'Check stationery & formula notes', done: false }]
+            });
+            saveAppState();
+            event.target.reset();
+            document.getElementById('test-subject').value = subjectId;
+            renderAllViews();
+            sendExternalOrInAppAlert(`Test Reminder: ${title}`, `${note} (${date})`);
+        }
+
+        function toggleTestCheckItem(reminderId, idx) {
+            const tr = appState.testReminders.find(r => r.id === reminderId);
+            if (!tr || !Array.isArray(tr.checklist) || !tr.checklist[idx]) return;
+            tr.checklist[idx].done = !tr.checklist[idx].done;
+            saveAppState();
+            renderTestsView();
+        }
+
+        function deleteTestReminder(id) {
+            appState.testReminders = appState.testReminders.filter(r => r.id !== id);
+            saveAppState();
+            renderAllViews();
+        }
+
+        function renderTestsView() {
+            const listEl = document.getElementById('tests-full-list');
+            if (!listEl) return;
+            listEl.innerHTML = appState.testReminders.length ? appState.testReminders.map(tr => {
+                const subj = getSubjectById(tr.subjectId);
+                return `
+                    <div class="p-4 rounded-2xl sc-subtle space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-extrabold text-accentDeep">${subj.emoji} ${escapeHtml(subj.name)} • ${escapeHtml(tr.date)}</span>
+                            <button type="button" onclick="deleteTestReminder('${tr.id}')" class="text-[11px] font-bold text-accentDeep">Delete</button>
+                        </div>
+                        <p class="text-sm font-extrabold text-cocoa">${escapeHtml(tr.title)}</p>
+                        <p class="text-xs text-cocoa">${escapeHtml(tr.note)}</p>
+                        <div class="space-y-1.5 pt-2 border-t border-[var(--border-soft)]">
+                            ${(tr.checklist || []).map((c, idx) => `
+                                <button type="button" onclick="toggleTestCheckItem('${tr.id}', ${idx})" class="w-full text-left text-xs font-semibold flex items-center gap-2 text-cocoa">
+                                    <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold ${c.done ? 'sc-btn' : 'sc-card'}">${c.done ? '✓' : ''}</span>
+                                    <span class="${c.done ? 'line-through opacity-60' : ''}">${escapeHtml(c.text)}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('') : `<p class="text-xs text-cocoaLight p-3 rounded-2xl sc-subtle">No test reminders yet.</p>`;
+        }
+
+        // =====================================================================
+        // PAGE 10: CUSTOM FOCUS TIMER (MAX 3 HOURS) + WEB AUDIO SOUND GENERATOR
+        // =====================================================================
+        const MAX_TIMER_SECONDS = 3 * 60 * 60; // Strict max: 3 hours (10,800s)
+        let timerSecondsLeft = 25 * 60;
+        let timerConfiguredSeconds = 25 * 60;
+        let timerIntervalId = null;
+        let timerRunning = false;
+
+        let audioCtx = null;
+        let activeSoundSource = null;
+        let activeSoundGain = null;
+        let currentSoundType = 'off';
+
+        function formatCountdownClock(totalSec) {
+            const clamped = Math.max(0, Math.min(MAX_TIMER_SECONDS, Math.floor(Number(totalSec) || 0)));
+            const hrs = Math.floor(clamped / 3600);
+            const mins = Math.floor((clamped % 3600) / 60);
+            const secs = clamped % 60;
+            if (hrs > 0) {
+                return `${hrs}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            }
+            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function updateTimerDisplay() {
+            const disp = document.getElementById('timer-display');
+            if (disp) disp.textContent = formatCountdownClock(timerSecondsLeft);
+            const startBtn = document.getElementById('timer-start-btn');
+            if (startBtn) startBtn.textContent = timerRunning ? 'Pause Focus' : 'Start Focus';
+        }
+
+        function applyCustomTimerInput() {
+            if (timerRunning) return;
+            const hrsInput = document.getElementById('timer-custom-hours');
+            const minsInput = document.getElementById('timer-custom-minutes');
+            let hrs = Math.max(0, Math.min(3, Math.floor(Number(hrsInput?.value) || 0)));
+            let mins = Math.max(0, Math.min(59, Math.floor(Number(minsInput?.value) || 0)));
+
+            if (hrs === 3) {
+                mins = 0;
+            }
+            if (hrsInput) hrsInput.value = String(hrs);
+            if (minsInput) minsInput.value = String(mins);
+
+            const totalSec = Math.min(MAX_TIMER_SECONDS, (hrs * 3600) + (mins * 60));
+            timerConfiguredSeconds = totalSec > 0 ? totalSec : 60;
+            timerSecondsLeft = timerConfiguredSeconds;
+            updateTimerDisplay();
+        }
+
+        function creditCompletedFocusSession() {
+            const minsEarned = Math.max(1, Math.round(timerConfiguredSeconds / 60));
+            const subjId = document.getElementById('timer-subject-select')?.value || 'maths';
+            appState.studyMinutesBySubject[subjId] = (Number(appState.studyMinutesBySubject[subjId]) || 0) + minsEarned;
+            saveAppState();
+            renderAllViews();
+            const subj = getSubjectById(subjId);
+            sendExternalOrInAppAlert(
+                `Focus Complete: ${subj.name}`,
+                `Added ${minsEarned} min${minsEarned === 1 ? '' : 's'} to ${subj.name}!`
+            );
+        }
+
+        function toggleFocusTimer() {
+            if (timerRunning) {
+                timerRunning = false;
+                if (timerIntervalId) {
+                    clearInterval(timerIntervalId);
+                    timerIntervalId = null;
+                }
+                updateTimerDisplay();
+                return;
+            }
+
+            if (timerSecondsLeft <= 0) {
+                applyCustomTimerInput();
+            }
+            if (timerSecondsLeft <= 0) return;
+
+            timerRunning = true;
+            updateTimerDisplay();
+            timerIntervalId = setInterval(() => {
+                timerSecondsLeft -= 1;
+                if (timerSecondsLeft <= 0) {
+                    timerSecondsLeft = 0;
+                    timerRunning = false;
+                    clearInterval(timerIntervalId);
+                    timerIntervalId = null;
+                    updateTimerDisplay();
+                    creditCompletedFocusSession();
+                } else {
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function resetFocusTimer() {
+            timerRunning = false;
+            if (timerIntervalId) {
+                clearInterval(timerIntervalId);
+                timerIntervalId = null;
+            }
+            applyCustomTimerInput();
+            updateTimerDisplay();
+        }
+
+        function stopFocusAudio() {
+            try {
+                if (activeSoundSource) {
+                    if (typeof activeSoundSource.stop === 'function') activeSoundSource.stop();
+                    if (typeof activeSoundSource.disconnect === 'function') activeSoundSource.disconnect();
+                }
+            } catch (e) {}
+            activeSoundSource = null;
+        }
+
+        function createPenOnPaperNode(ctx, gainNode) {
+            const bufferSize = ctx.sampleRate * 3;
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+
+            let lastOut = 0;
+            for (let i = 0; i < bufferSize; i++) {
+                const white = Math.random() * 2 - 1;
+                const t = i / ctx.sampleRate;
+                const strokeGate = 0.35 + 0.65 * Math.abs(Math.sin(t * Math.PI * 2.1)) * Math.abs(Math.cos(t * Math.PI * 0.75));
+                const scratch = (white - lastOut) * 0.85 + white * 0.25;
+                lastOut = white;
+                data[i] = scratch * strokeGate * 0.65;
+            }
+
+            const src = ctx.createBufferSource();
+            src.buffer = buffer;
+            src.loop = true;
+
+            const bandpass = ctx.createBiquadFilter();
+            bandpass.type = 'bandpass';
+            bandpass.frequency.value = 2600;
+            bandpass.Q.value = 1.4;
+
+            src.connect(bandpass);
+            bandpass.connect(gainNode);
+            src.start();
+            return src;
+        }
+
+        function createRainOrPinkNode(ctx, gainNode, isRain) {
+            const bufferSize = ctx.sampleRate * 3;
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+
+            let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+            for (let i = 0; i < bufferSize; i++) {
+                const white = Math.random() * 2 - 1;
+                b0 = 0.99886 * b0 + white * 0.0555179;
+                b1 = 0.99332 * b1 + white * 0.0750759;
+                b2 = 0.96900 * b2 + white * 0.1538520;
+                b3 = 0.86650 * b3 + white * 0.3104856;
+                b4 = 0.55000 * b4 + white * 0.5329522;
+                b5 = -0.7616 * b5 - white * 0.0168980;
+                const pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.06;
+                b6 = white * 0.115926;
+                data[i] = isRain ? (pink + white * 0.08) : pink;
+            }
+
+            const src = ctx.createBufferSource();
+            src.buffer = buffer;
+            src.loop = true;
+
+            const filter = ctx.createBiquadFilter();
+            filter.type = isRain ? 'bandpass' : 'lowpass';
+            filter.frequency.value = isRain ? 1100 : 1800;
+
+            src.connect(filter);
+            filter.connect(gainNode);
+            src.start();
+            return src;
+        }
+
+        function setFocusSoundType(type) {
+            currentSoundType = ['off', 'pen', 'rain', 'pink'].includes(type) ? type : 'off';
+            ['off', 'pen', 'rain', 'pink'].forEach(k => {
+                const btn = document.getElementById(`sound-btn-${k}`);
+                if (!btn) return;
+                btn.className = currentSoundType === k
+                    ? 'px-3 py-2 rounded-xl sc-btn text-[11px] font-extrabold text-center'
+                    : 'px-3 py-2 rounded-xl sc-card text-[11px] font-extrabold text-cocoa text-center';
+            });
+
+            stopFocusAudio();
+            if (currentSoundType === 'off') return;
+
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) {
+                    showToast('Audio synthesis is unavailable in this browser.', 'warn');
+                    return;
+                }
+                if (!audioCtx) audioCtx = new AudioContextClass();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const volInput = document.getElementById('writing-noise-volume');
+                const vol = Math.max(0, Math.min(1, Number(volInput?.value ?? 0.35)));
+                activeSoundGain = audioCtx.createGain();
+                activeSoundGain.gain.value = vol;
+                activeSoundGain.connect(audioCtx.destination);
+
+                if (currentSoundType === 'pen') {
+                    activeSoundSource = createPenOnPaperNode(audioCtx, activeSoundGain);
+                } else {
+                    activeSoundSource = createRainOrPinkNode(audioCtx, activeSoundGain, currentSoundType === 'rain');
+                }
+            } catch (err) {
+                console.error('Web Audio error:', err);
+                showToast('Could not start soundscape.', 'warn');
+            }
+        }
+
+        function updateWritingNoiseGain(val) {
+            const v = Math.max(0, Math.min(1, Number(val) || 0));
+            if (activeSoundGain && audioCtx) {
+                activeSoundGain.gain.setTargetAtTime(v, audioCtx.currentTime, 0.04);
+            }
+        }
+
+        // =====================================================================
+        // BACKUP, RESTORE & RESET CONTROLS
+        // =====================================================================
+        function exportBackupJson() {
+            try {
+                const payload = JSON.stringify(appState, null, 2);
+                const blob = new Blob([payload], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `study-corner-backup-${getTodayIsoDate()}.json`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('Downloaded JSON backup!');
+            } catch (err) {
+                showToast('Could not create backup file.', 'warn');
+            }
+        }
+
+        function triggerRestoreInput() {
+            const input = document.getElementById('restore-json-input');
+            if (input) input.click();
+        }
+
+        function handleRestoreFileChange(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || '{}'));
+                    appState = hydrateState(parsed);
+                    saveAppState();
+                    renderAllViews();
+                    showToast('Restored progress from backup!');
+                } catch (err) {
+                    showToast('Invalid JSON backup file.', 'warn');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function resetAppData() {
+            stopFocusAudio();
+            setFocusSoundType('off');
+            appState = createDefaultState();
+            saveAppState();
+            renderAllViews();
+            showToast('Reset Study Corner to starter data.');
+        }
+
+        // =====================================================================
+        // MASTER RENDER & INITIALIZATION
+        // =====================================================================
+        function renderActiveView() {
+            switch (appState.activeView) {
+                case 'summary':
+                    renderSummaryView();
+                    break;
+                case 'subjects':
+                    renderFolderContents();
+                    break;
+                case 'papers':
+                    renderPastPapersView();
+                    break;
+                case 'time':
+                    renderStudyTimeView();
+                    break;
+                case 'todos':
+                    renderTodosView();
+                    break;
+                case 'links':
+                    renderLinksVaultView();
+                    break;
+                case 'schedule':
+                    renderScheduleView();
+                    break;
+                case 'calendar':
+                    renderCalendarView();
+                    break;
+                case 'tests':
+                    renderTestsView();
+                    break;
+                case 'timer':
+                    updateTimerDisplay();
+                    break;
+                default:
+                    renderSummaryView();
+            }
+        }
+
+        function renderAllViews() {
+            applyTheme(appState.theme);
+            renderNavigationMenu();
+            populateAllSubjectSelects();
+            renderSummaryView();
+            renderFolderContents();
+            renderPastPapersView();
+            renderStudyTimeView();
+            renderTodosView();
+            renderLinksVaultView();
+            renderScheduleView();
+            renderCalendarView();
+            renderTestsView();
+            updateTimerDisplay();
+        }
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                closeMobileDrawer();
+                closeQuickAddModal();
+                closeQuizModal();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAllViews();
+            switchView(appState.activeView || 'summary');
+            if (!appState.quizCompleted) {
+                openQuizModal();
+            }
+        });
+    </script>
+</body>
+</html>
+```
